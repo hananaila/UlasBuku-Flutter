@@ -36,17 +36,17 @@ Simpan hasil screenshot ke dalam folder `screenshots/` dengan nama file berikut 
 ### 1. Autentikasi & Beranda
 | Splash Screen | Login | Register | Beranda |
 |:---:|:---:|:---:|:---:|
-| ![Splash Screen](screenshots/01_splash.png) | ![Login](screenshots/02_login.png) | ![Register](screenshots/03_register.png) | ![Beranda](screenshots/04_home.png) |
+| ![Splash Screen](screenshots/01_splash.jpeg) | ![Login](screenshots/02_login.jpeg) | ![Register](screenshots/03_register.jpeg) | ![Beranda](screenshots/04_home.jpeg) |
 
 ### 2. Eksplorasi & Detail Buku
 | Pencarian | Detail Buku | Tambah Ulasan | Semua Ulasan & Balasan |
 |:---:|:---:|:---:|:---:|
-| ![Pencarian](screenshots/05_search.png) | ![Detail Buku](screenshots/06_book_detail.png) | ![Tambah Ulasan](screenshots/07_add_review.png) | ![Semua Ulasan](screenshots/08_all_reviews.png) |
+| ![Pencarian](screenshots/05_search.jpeg) | ![Detail Buku](screenshots/06_book_detail.jpeg) | ![Tambah Ulasan](screenshots/07_add_review.jpeg) | ![Semua Ulasan](screenshots/08_all_reviews.jpeg) |
 
 ### 3. Penulis, Simpanan & Profil
 | Buku per Penulis | Daftar Simpan | Profil | Riwayat Ulasan |
 |:---:|:---:|:---:|:---:|
-| ![Buku per Penulis](screenshots/09_author_books.png) | ![Daftar Simpan](screenshots/10_saved_books.png) | ![Profil](screenshots/11_profile.png) | ![Riwayat Ulasan](screenshots/12_review_history.png) |
+| ![Buku per Penulis](screenshots/09_author_books.jpeg) | ![Daftar Simpan](screenshots/10_saved_books.jpeg) | ![Profil](screenshots/11_profile.jpeg) | ![Riwayat Ulasan](screenshots/12_review_history.jpeg) |
 
 ---
 
