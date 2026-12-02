@@ -1,10 +1,7 @@
 import 'dart:convert';
-import 'dart:io';
 
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart' show rootBundle;
-import 'package:path/path.dart' as p;
-import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
 import '../models/book_models.dart';
 
@@ -29,82 +26,51 @@ class SeedDataWrapper {
   }
 }
 
-// Untuk mengelola tabel dan operasi database SQLite (ulasbuku.db)
+// Untuk mengelola penyimpanan dan operasi database lokal menggunakan Hive
 class AppDatabaseHelper {
-  static const String _databaseName = 'ulasbuku.db';
-  static const int _databaseVersion = 1;
+  static const String boxCategories = 'categories';
+  static const String boxBooks = 'books';
+  static const String boxReviews = 'reviews';
+  static const String boxReplies = 'replies';
+  static const String boxUsers = 'users';
+  static const String boxMeta = 'meta';
 
-  // Table Categories
-  static const String tableCategories = 'categories';
-  static const String colCatId = 'id';
-  static const String colCatName = 'name';
+  static const String _seededKey = 'seeded';
+  static bool _hiveInitialized = false;
 
-  // Table Books
-  static const String tableBooks = 'books';
-  static const String colBookId = 'id';
-  static const String colBookCatId = 'category_id';
-  static const String colBookTitle = 'title';
-  static const String colBookAuthor = 'author';
-  static const String colBookSynopsis = 'synopsis';
-  static const String colBookIsbn = 'isbn';
-  static const String colBookCover = 'cover_img';
-  static const String colBookPublisher = 'publisher';
-  static const String colBookReleaseYear = 'release_year';
+  Future<void>? _initFuture;
 
-  // Table Reviews
-  static const String tableReviews = 'reviews';
-  static const String colRevId = 'id';
-  static const String colRevBookId = 'book_id';
-  static const String colRevName = 'reviewer_name';
-  static const String colRevRating = 'user_rating';
-  static const String colRevComment = 'comment';
-  static const String colRevAgreeCount = 'agree_count';
-  static const String colRevIsAnon = 'is_anonymous';
-  static const String colRevDate = 'date';
-  static const String colRevAgreedUserIds = 'agreed_user_ids';
-
-  // Table Replies
-  static const String tableReplies = 'replies';
-  static const String colRepId = 'id';
-  static const String colRepReviewId = 'review_id';
-  static const String colRepName = 'replier_name';
-  static const String colRepText = 'reply_text';
-  static const String colRepDate = 'date';
-
-  // Table Users
-  static const String tableUsers = 'users';
-  static const String colUserId = 'id';
-  static const String colUserName = 'name';
-  static const String colUserEmail = 'email';
-  static const String colUserPassword = 'password';
-  static const String colUserUsername = 'username';
-  static const String colUserBio = 'bio';
-  static const String colUserJoined = 'joined_date';
-  static const String colUserGenre = 'favorite_genre';
-  static const String colUserBookmarks = 'bookmarked_book_ids';
-
-  Database? _database;
-
-  // Penyimpanan sementara jika aplikasi dijalankan di browser (Web)
-  final List<Category> _webCategories = <Category>[];
-  final List<Book> _webBooks = <Book>[];
-  final List<User> _webUsers = <User>[];
-  bool _webInitialized = false;
-
-  Future<Database?> get database async {
-    if (kIsWeb) {
-      await _initWebFallback();
-      return null;
-    }
-    if (_database != null) return _database!;
-    _database = await _initDatabase();
-    return _database!;
+  Future<void> _ensureInitialized() {
+    return _initFuture ??= _initHive();
   }
 
-  Future<void> _initWebFallback() async {
-    if (_webInitialized) return;
-    _webUsers.add(
-      User(
+  Future<void> _initHive() async {
+    if (!_hiveInitialized) {
+      await Hive.initFlutter();
+      _hiveInitialized = true;
+    }
+
+    await Future.wait(<Future<Box<dynamic>>>[
+      Hive.openBox<dynamic>(boxCategories),
+      Hive.openBox<dynamic>(boxBooks),
+      Hive.openBox<dynamic>(boxReviews),
+      Hive.openBox<dynamic>(boxReplies),
+      Hive.openBox<dynamic>(boxUsers),
+      Hive.openBox<dynamic>(boxMeta),
+    ]);
+
+    final metaBox = Hive.box<dynamic>(boxMeta);
+    if (metaBox.get(_seededKey) != true) {
+      await _seedInitialData();
+      await metaBox.put(_seededKey, true);
+    }
+  }
+
+  // Mengisi data pengguna awal serta kategori dan buku dari assets/books.json
+  Future<void> _seedInitialData() async {
+    final usersBox = Hive.box<dynamic>(boxUsers);
+    if (usersBox.isEmpty) {
+      final defaultUser = User(
         id: 1,
         name: 'Feizia Azahra',
         email: 'feizia@ulasbuku.id',
@@ -114,445 +80,274 @@ class AppDatabaseHelper {
         joinedDate: 'September 2026',
         favoriteGenre: 'Sastra & Drama',
         bookmarkedBookIds: <int>[1, 15, 27, 31, 39],
-      ),
-    );
-    try {
-      final rawJson = await rootBundle.loadString('assets/books.json');
-      final decoded = jsonDecode(rawJson) as Map<String, dynamic>;
-      final seed = SeedDataWrapper.fromJson(decoded);
-      _webCategories.addAll(seed.categories);
-      _webBooks.addAll(seed.books);
-    } catch (_) {}
-    _webInitialized = true;
-  }
-
-  Future<Database> _initDatabase() async {
-    if (!kIsWeb && (Platform.isWindows || Platform.isLinux)) {
-      sqfliteFfiInit();
-      databaseFactory = databaseFactoryFfi;
+      );
+      await usersBox.put(defaultUser.id, _userToMap(defaultUser));
     }
 
-    final dbPath = await getDatabasesPath();
-    final fullPath = p.join(dbPath, _databaseName);
-
-    return openDatabase(
-      fullPath,
-      version: _databaseVersion,
-      onCreate: _onCreate,
-      onUpgrade: _onUpgrade,
-    );
-  }
-
-  // Membuat tabel-tabel database saat aplikasi pertama kali di-install
-  Future<void> _onCreate(Database db, int version) async {
-    await db.execute('''
-      CREATE TABLE $tableCategories (
-        $colCatId INTEGER PRIMARY KEY,
-        $colCatName TEXT NOT NULL
-      )
-    ''');
-
-    await db.execute('''
-      CREATE TABLE $tableBooks (
-        $colBookId INTEGER PRIMARY KEY,
-        $colBookCatId INTEGER NOT NULL,
-        $colBookTitle TEXT NOT NULL,
-        $colBookAuthor TEXT NOT NULL,
-        $colBookSynopsis TEXT,
-        $colBookIsbn TEXT,
-        $colBookCover TEXT,
-        $colBookPublisher TEXT,
-        $colBookReleaseYear TEXT,
-        FOREIGN KEY($colBookCatId) REFERENCES $tableCategories($colCatId)
-      )
-    ''');
-
-    await db.execute('''
-      CREATE TABLE $tableReviews (
-        $colRevId INTEGER PRIMARY KEY,
-        $colRevBookId INTEGER NOT NULL,
-        $colRevName TEXT NOT NULL,
-        $colRevRating REAL NOT NULL,
-        $colRevComment TEXT NOT NULL,
-        $colRevAgreeCount INTEGER DEFAULT 0,
-        $colRevIsAnon INTEGER DEFAULT 0,
-        $colRevDate TEXT NOT NULL,
-        $colRevAgreedUserIds TEXT,
-        FOREIGN KEY($colRevBookId) REFERENCES $tableBooks($colBookId)
-      )
-    ''');
-
-    await db.execute('''
-      CREATE TABLE $tableReplies (
-        $colRepId INTEGER PRIMARY KEY,
-        $colRepReviewId INTEGER NOT NULL,
-        $colRepName TEXT NOT NULL,
-        $colRepText TEXT NOT NULL,
-        $colRepDate TEXT NOT NULL,
-        FOREIGN KEY($colRepReviewId) REFERENCES $tableReviews($colRevId)
-      )
-    ''');
-
-    await db.execute('''
-      CREATE TABLE $tableUsers (
-        $colUserId INTEGER PRIMARY KEY AUTOINCREMENT,
-        $colUserName TEXT NOT NULL,
-        $colUserEmail TEXT NOT NULL UNIQUE,
-        $colUserPassword TEXT NOT NULL,
-        $colUserUsername TEXT NOT NULL UNIQUE,
-        $colUserBio TEXT,
-        $colUserJoined TEXT,
-        $colUserGenre TEXT,
-        $colUserBookmarks TEXT
-      )
-    ''');
-
-    // Seed default user
-    final defaultBookmarksJson = jsonEncode(<int>[1, 15, 27, 31, 39]);
-    await db.insert(tableUsers, <String, Object?>{
-      colUserId: 1,
-      colUserName: 'Feizia Azahra',
-      colUserEmail: 'feizia@ulasbuku.id',
-      colUserPassword: 'password123',
-      colUserUsername: '@feizia_reads',
-      colUserBio: 'Mahasiswa & penikmat sastra kontemporer serta fiksi spekulatif.',
-      colUserJoined: 'September 2026',
-      colUserGenre: 'Sastra & Drama',
-      colUserBookmarks: defaultBookmarksJson,
-    });
-
-    await _seedData(db);
-  }
-
-  Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
-    await db.execute('DROP TABLE IF EXISTS $tableReplies');
-    await db.execute('DROP TABLE IF EXISTS $tableReviews');
-    await db.execute('DROP TABLE IF EXISTS $tableBooks');
-    await db.execute('DROP TABLE IF EXISTS $tableCategories');
-    await db.execute('DROP TABLE IF EXISTS $tableUsers');
-    await _onCreate(db, newVersion);
-  }
-
-  // Mengisi data awal kategori dan buku dari file JSON ke SQLite
-  Future<void> _seedData(Database db) async {
     try {
       final rawJson = await rootBundle.loadString('assets/books.json');
       final decoded = jsonDecode(rawJson) as Map<String, dynamic>;
       final data = SeedDataWrapper.fromJson(decoded);
 
-      final batch = db.batch();
+      final categoriesBox = Hive.box<dynamic>(boxCategories);
+      final booksBox = Hive.box<dynamic>(boxBooks);
+      final reviewsBox = Hive.box<dynamic>(boxReviews);
+      final repliesBox = Hive.box<dynamic>(boxReplies);
 
+      final catEntries = <int, Map<String, dynamic>>{};
       for (final cat in data.categories) {
-        batch.insert(
-          tableCategories,
-          <String, Object?>{
-            colCatId: cat.id,
-            colCatName: cat.name,
-          },
-          conflictAlgorithm: ConflictAlgorithm.replace,
-        );
+        catEntries[cat.id] = <String, dynamic>{
+          'id': cat.id,
+          'name': cat.name,
+        };
       }
+      await categoriesBox.putAll(catEntries);
+
+      final bookEntries = <int, Map<String, dynamic>>{};
+      final reviewEntries = <int, Map<String, dynamic>>{};
+      final replyEntries = <int, Map<String, dynamic>>{};
 
       for (final book in data.books) {
-        batch.insert(
-          tableBooks,
-          <String, Object?>{
-            colBookId: book.id,
-            colBookCatId: book.categoryId,
-            colBookTitle: book.title,
-            colBookAuthor: book.author,
-            colBookSynopsis: book.synopsis,
-            colBookIsbn: book.isbn,
-            colBookCover: book.displayCoverImg,
-            colBookPublisher: book.displayPublisher,
-            colBookReleaseYear: book.displayReleaseYear,
-          },
-          conflictAlgorithm: ConflictAlgorithm.replace,
-        );
+        bookEntries[book.id] = <String, dynamic>{
+          'id': book.id,
+          'category_id': book.categoryId,
+          'title': book.title,
+          'author': book.author,
+          'synopsis': book.synopsis,
+          'isbn': book.isbn,
+          'cover_img': book.displayCoverImg,
+          'publisher': book.displayPublisher,
+          'release_year': book.displayReleaseYear,
+        };
 
         for (final review in book.reviews) {
-          batch.insert(
-            tableReviews,
-            <String, Object?>{
-              colRevId: review.id,
-              colRevBookId: review.bookId,
-              colRevName: review.reviewerName,
-              colRevRating: review.userRating,
-              colRevComment: review.comment,
-              colRevAgreeCount: review.agreeCount,
-              colRevIsAnon: review.isAnonymous ? 1 : 0,
-              colRevDate: review.date,
-              colRevAgreedUserIds: jsonEncode(review.agreedUserIds),
-            },
-            conflictAlgorithm: ConflictAlgorithm.replace,
-          );
-
+          reviewEntries[review.id] = _reviewToMap(review);
           for (final reply in review.replies) {
-            batch.insert(
-              tableReplies,
-              <String, Object?>{
-                colRepId: reply.id,
-                colRepReviewId: reply.reviewId,
-                colRepName: reply.replierName,
-                colRepText: reply.replyText,
-                colRepDate: reply.date,
-              },
-              conflictAlgorithm: ConflictAlgorithm.replace,
-            );
+            replyEntries[reply.id] = _replyToMap(reply);
           }
         }
       }
 
-      await batch.commit(noResult: true);
+      await booksBox.putAll(bookEntries);
+      await reviewsBox.putAll(reviewEntries);
+      await repliesBox.putAll(replyEntries);
     } catch (_) {
       // Abaikan jika gagal seed
     }
   }
 
-  Future<List<Category>> getAllCategories() async {
-    final db = await database;
-    if (db == null) return List<Category>.from(_webCategories);
-
-    final rows = await db.rawQuery(
-      'SELECT $colCatId, $colCatName FROM $tableCategories ORDER BY $colCatId ASC',
-    );
-    return rows
-        .map(
-          (row) => Category(
-            id: (row[colCatId] as num).toInt(),
-            name: row[colCatName] as String,
-          ),
-        )
-        .toList();
+  Map<String, dynamic> _userToMap(User user) {
+    return <String, dynamic>{
+      'id': user.id,
+      'name': user.name,
+      'email': user.email,
+      'password': user.password,
+      'username': user.username,
+      'bio': user.bio,
+      'joined_date': user.joinedDate,
+      'favorite_genre': user.favoriteGenre,
+      'bookmarked_book_ids': List<int>.from(user.bookmarkedBookIds),
+    };
   }
 
-  // Mengambil semua data buku beserta ulasan dan balasannya dari database
-  Future<List<Book>> getAllBooks() async {
-    final db = await database;
-    if (db == null) return List<Book>.from(_webBooks);
+  Map<String, dynamic> _reviewToMap(Review review) {
+    return <String, dynamic>{
+      'id': review.id,
+      'book_id': review.bookId,
+      'reviewer_name': review.reviewerName,
+      'user_rating': review.userRating,
+      'comment': review.comment,
+      'agree_count': review.agreeCount,
+      'is_anonymous': review.isAnonymous,
+      'date': review.date,
+      'agreed_user_ids': List<int>.from(review.agreedUserIds),
+    };
+  }
 
-    final rows = await db.rawQuery(
-      'SELECT * FROM $tableBooks ORDER BY $colBookId ASC',
-    );
-    final books = <Book>[];
-    for (final row in rows) {
-      final bookId = (row[colBookId] as num).toInt();
-      final reviews = await _getReviewsForBook(db, bookId);
-      books.add(
-        Book(
-          id: bookId,
-          categoryId: (row[colBookCatId] as num).toInt(),
-          title: row[colBookTitle] as String,
-          author: row[colBookAuthor] as String,
-          synopsis: (row[colBookSynopsis] as String?) ?? '',
-          isbn: (row[colBookIsbn] as String?) ?? '',
-          coverImg: (row[colBookCover] as String?) ?? '',
-          publisher:
-              (row[colBookPublisher] as String?) ?? 'Gramedia Pustaka Utama',
-          releaseYear: (row[colBookReleaseYear] as String?) ?? '2023',
-          reviews: reviews,
-        ),
+  Map<String, dynamic> _replyToMap(Reply reply) {
+    return <String, dynamic>{
+      'id': reply.id,
+      'review_id': reply.reviewId,
+      'replier_name': reply.replierName,
+      'reply_text': reply.replyText,
+      'date': reply.date,
+    };
+  }
+
+  List<int> _toIntList(dynamic raw) {
+    if (raw is! List) return <int>[];
+    return raw.map((e) => (e as num).toInt()).toList();
+  }
+
+  Future<List<Category>> getAllCategories() async {
+    await _ensureInitialized();
+    final box = Hive.box<dynamic>(boxCategories);
+    final categories = box.values.map((raw) {
+      final map = Map<String, dynamic>.from(raw as Map);
+      return Category(
+        id: (map['id'] as num).toInt(),
+        name: map['name'] as String,
       );
+    }).toList();
+    categories.sort((a, b) => a.id.compareTo(b.id));
+    return categories;
+  }
+
+  // Mengambil semua data buku beserta ulasan dan balasannya dari Hive
+  Future<List<Book>> getAllBooks() async {
+    await _ensureInitialized();
+    final booksBox = Hive.box<dynamic>(boxBooks);
+    final reviewsBox = Hive.box<dynamic>(boxReviews);
+    final repliesBox = Hive.box<dynamic>(boxReplies);
+
+    final repliesByReview = <int, List<Reply>>{};
+    for (final raw in repliesBox.values) {
+      final map = Map<String, dynamic>.from(raw as Map);
+      final reply = Reply(
+        id: (map['id'] as num).toInt(),
+        reviewId: (map['review_id'] as num).toInt(),
+        replierName: map['replier_name'] as String,
+        replyText: map['reply_text'] as String,
+        date: map['date'] as String,
+      );
+      repliesByReview.putIfAbsent(reply.reviewId, () => <Reply>[]).add(reply);
     }
+    for (final list in repliesByReview.values) {
+      list.sort((a, b) => a.id.compareTo(b.id));
+    }
+
+    final reviewsByBook = <int, List<Review>>{};
+    for (final raw in reviewsBox.values) {
+      final map = Map<String, dynamic>.from(raw as Map);
+      final reviewId = (map['id'] as num).toInt();
+      final review = Review(
+        id: reviewId,
+        bookId: (map['book_id'] as num).toInt(),
+        reviewerName: map['reviewer_name'] as String,
+        userRating: (map['user_rating'] as num).toDouble(),
+        comment: map['comment'] as String,
+        agreeCount: (map['agree_count'] as num?)?.toInt() ?? 0,
+        isAgreedByUser: false,
+        isAnonymous: (map['is_anonymous'] as bool?) ?? false,
+        replies: repliesByReview[reviewId] ?? <Reply>[],
+        date: map['date'] as String,
+        agreedUserIds: _toIntList(map['agreed_user_ids']),
+      );
+      reviewsByBook.putIfAbsent(review.bookId, () => <Review>[]).add(review);
+    }
+    for (final list in reviewsByBook.values) {
+      list.sort((a, b) => b.id.compareTo(a.id));
+    }
+
+    final books = booksBox.values.map((raw) {
+      final map = Map<String, dynamic>.from(raw as Map);
+      final bookId = (map['id'] as num).toInt();
+      return Book(
+        id: bookId,
+        categoryId: (map['category_id'] as num).toInt(),
+        title: map['title'] as String,
+        author: map['author'] as String,
+        synopsis: (map['synopsis'] as String?) ?? '',
+        isbn: (map['isbn'] as String?) ?? '',
+        coverImg: (map['cover_img'] as String?) ?? '',
+        publisher:
+            (map['publisher'] as String?) ?? 'Gramedia Pustaka Utama',
+        releaseYear: (map['release_year'] as String?) ?? '2023',
+        reviews: reviewsByBook[bookId] ?? <Review>[],
+      );
+    }).toList();
+    books.sort((a, b) => a.id.compareTo(b.id));
     return books;
   }
 
-  Future<List<Review>> _getReviewsForBook(Database db, int bookId) async {
-    final rows = await db.rawQuery(
-      'SELECT * FROM $tableReviews WHERE $colRevBookId = ? ORDER BY $colRevId DESC',
-      <Object?>[bookId],
-    );
-    final reviews = <Review>[];
-    for (final row in rows) {
-      final revId = (row[colRevId] as num).toInt();
-      final agreedJson = row[colRevAgreedUserIds] as String?;
-      final agreedUserIds = <int>[];
-      if (agreedJson != null && agreedJson.trim().isNotEmpty) {
-        try {
-          final parsed = jsonDecode(agreedJson) as List<dynamic>;
-          agreedUserIds.addAll(parsed.map((e) => (e as num).toInt()));
-        } catch (_) {}
-      }
-
-      final replies = await _getRepliesForReview(db, revId);
-
-      reviews.add(
-        Review(
-          id: revId,
-          bookId: (row[colRevBookId] as num).toInt(),
-          reviewerName: row[colRevName] as String,
-          userRating: (row[colRevRating] as num).toDouble(),
-          comment: row[colRevComment] as String,
-          agreeCount: (row[colRevAgreeCount] as num?)?.toInt() ?? 0,
-          isAgreedByUser: false,
-          isAnonymous: ((row[colRevIsAnon] as num?)?.toInt() ?? 0) == 1,
-          replies: replies,
-          date: row[colRevDate] as String,
-          agreedUserIds: agreedUserIds,
-        ),
-      );
-    }
-    return reviews;
-  }
-
-  Future<List<Reply>> _getRepliesForReview(Database db, int reviewId) async {
-    final rows = await db.rawQuery(
-      'SELECT * FROM $tableReplies WHERE $colRepReviewId = ? ORDER BY $colRepId ASC',
-      <Object?>[reviewId],
-    );
-    return rows
-        .map(
-          (row) => Reply(
-            id: (row[colRepId] as num).toInt(),
-            reviewId: (row[colRepReviewId] as num).toInt(),
-            replierName: row[colRepName] as String,
-            replyText: row[colRepText] as String,
-            date: row[colRepDate] as String,
-          ),
-        )
-        .toList();
-  }
-
   Future<List<User>> getAllUsers() async {
-    final db = await database;
-    if (db == null) return List<User>.from(_webUsers);
-
-    final rows = await db.rawQuery(
-      'SELECT * FROM $tableUsers ORDER BY $colUserId ASC',
-    );
-    return rows.map((row) {
-      final bookmarksJson = row[colUserBookmarks] as String?;
-      final bookmarks = <int>[];
-      if (bookmarksJson != null && bookmarksJson.trim().isNotEmpty) {
-        try {
-          final parsed = jsonDecode(bookmarksJson) as List<dynamic>;
-          bookmarks.addAll(parsed.map((e) => (e as num).toInt()));
-        } catch (_) {}
-      }
+    await _ensureInitialized();
+    final box = Hive.box<dynamic>(boxUsers);
+    final users = box.values.map((raw) {
+      final map = Map<String, dynamic>.from(raw as Map);
       return User(
-        id: (row[colUserId] as num).toInt(),
-        name: row[colUserName] as String,
-        email: row[colUserEmail] as String,
-        password: row[colUserPassword] as String,
-        username: row[colUserUsername] as String,
-        bio: (row[colUserBio] as String?) ?? '',
-        joinedDate: (row[colUserJoined] as String?) ?? '',
-        favoriteGenre: (row[colUserGenre] as String?) ?? '',
-        bookmarkedBookIds: bookmarks,
+        id: (map['id'] as num).toInt(),
+        name: map['name'] as String,
+        email: map['email'] as String,
+        password: map['password'] as String,
+        username: map['username'] as String,
+        bio: (map['bio'] as String?) ?? '',
+        joinedDate: (map['joined_date'] as String?) ?? '',
+        favoriteGenre: (map['favorite_genre'] as String?) ?? '',
+        bookmarkedBookIds: _toIntList(map['bookmarked_book_ids']),
       );
     }).toList();
+    users.sort((a, b) => a.id.compareTo(b.id));
+    return users;
   }
 
   Future<int> insertUser(User user) async {
-    final db = await database;
-    if (db == null) {
-      _webUsers.add(user);
-      return user.id;
+    await _ensureInitialized();
+    final box = Hive.box<dynamic>(boxUsers);
+    var userId = user.id;
+    if (userId <= 0) {
+      final maxId = box.keys.whereType<int>().fold<int>(
+            0,
+            (prev, key) => key > prev ? key : prev,
+          );
+      userId = maxId + 1;
     }
-    return db.insert(tableUsers, <String, Object?>{
-      colUserName: user.name,
-      colUserEmail: user.email,
-      colUserPassword: user.password,
-      colUserUsername: user.username,
-      colUserBio: user.bio,
-      colUserJoined: user.joinedDate,
-      colUserGenre: user.favoriteGenre,
-      colUserBookmarks: jsonEncode(user.bookmarkedBookIds),
-    });
+    final userToSave = user.id == userId ? user : user.copyWith(id: userId);
+    await box.put(userId, _userToMap(userToSave));
+    return userId;
   }
 
   Future<int> updateUser(User user) async {
-    final db = await database;
-    if (db == null) return 1;
-    return db.update(
-      tableUsers,
-      <String, Object?>{
-        colUserName: user.name,
-        colUserEmail: user.email,
-        colUserPassword: user.password,
-        colUserUsername: user.username,
-        colUserBio: user.bio,
-        colUserJoined: user.joinedDate,
-        colUserGenre: user.favoriteGenre,
-        colUserBookmarks: jsonEncode(user.bookmarkedBookIds),
-      },
-      where: '$colUserId = ?',
-      whereArgs: <Object?>[user.id],
-    );
+    await _ensureInitialized();
+    final box = Hive.box<dynamic>(boxUsers);
+    await box.put(user.id, _userToMap(user));
+    return 1;
   }
 
   Future<int> insertReview(Review review) async {
-    final db = await database;
-    if (db == null) return review.id;
-    return db.insert(
-      tableReviews,
-      <String, Object?>{
-        colRevId: review.id,
-        colRevBookId: review.bookId,
-        colRevName: review.reviewerName,
-        colRevRating: review.userRating,
-        colRevComment: review.comment,
-        colRevAgreeCount: review.agreeCount,
-        colRevIsAnon: review.isAnonymous ? 1 : 0,
-        colRevDate: review.date,
-        colRevAgreedUserIds: jsonEncode(review.agreedUserIds),
-      },
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
+    await _ensureInitialized();
+    final box = Hive.box<dynamic>(boxReviews);
+    await box.put(review.id, _reviewToMap(review));
+    return review.id;
   }
 
   Future<int> updateReview(Review review) async {
-    final db = await database;
-    if (db == null) return 1;
-    return db.update(
-      tableReviews,
-      <String, Object?>{
-        colRevName: review.reviewerName,
-        colRevRating: review.userRating,
-        colRevComment: review.comment,
-        colRevAgreeCount: review.agreeCount,
-        colRevIsAnon: review.isAnonymous ? 1 : 0,
-        colRevDate: review.date,
-        colRevAgreedUserIds: jsonEncode(review.agreedUserIds),
-      },
-      where: '$colRevId = ?',
-      whereArgs: <Object?>[review.id],
-    );
+    await _ensureInitialized();
+    final box = Hive.box<dynamic>(boxReviews);
+    await box.put(review.id, _reviewToMap(review));
+    return 1;
   }
 
   Future<int> insertReply(Reply reply) async {
-    final db = await database;
-    if (db == null) return reply.id;
-    return db.insert(
-      tableReplies,
-      <String, Object?>{
-        colRepId: reply.id,
-        colRepReviewId: reply.reviewId,
-        colRepName: reply.replierName,
-        colRepText: reply.replyText,
-        colRepDate: reply.date,
-      },
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
+    await _ensureInitialized();
+    final box = Hive.box<dynamic>(boxReplies);
+    await box.put(reply.id, _replyToMap(reply));
+    return reply.id;
   }
 
   Future<void> updateReviewerAndReplierName(
     String oldName,
     String newName,
   ) async {
-    final db = await database;
-    if (db == null) return;
-    await db.update(
-      tableReplies,
-      <String, Object?>{colRepName: newName},
-      where: 'LOWER($colRepName) = LOWER(?)',
-      whereArgs: <Object?>[oldName],
-    );
-    await db.update(
-      tableReviews,
-      <String, Object?>{colRevName: newName},
-      where: 'LOWER($colRevName) = LOWER(?)',
-      whereArgs: <Object?>[oldName],
-    );
+    await _ensureInitialized();
+    final target = oldName.toLowerCase();
+
+    final repliesBox = Hive.box<dynamic>(boxReplies);
+    for (final key in repliesBox.keys) {
+      final map = Map<String, dynamic>.from(repliesBox.get(key) as Map);
+      if ((map['replier_name'] as String).toLowerCase() == target) {
+        map['replier_name'] = newName;
+        await repliesBox.put(key, map);
+      }
+    }
+
+    final reviewsBox = Hive.box<dynamic>(boxReviews);
+    for (final key in reviewsBox.keys) {
+      final map = Map<String, dynamic>.from(reviewsBox.get(key) as Map);
+      if ((map['reviewer_name'] as String).toLowerCase() == target) {
+        map['reviewer_name'] = newName;
+        await reviewsBox.put(key, map);
+      }
+    }
   }
 }

@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import '../models/book_models.dart';
 import 'app_database_helper.dart';
 
-// Service untuk menghubungkan controller dengan database SQLite
+// Service untuk menghubungkan controller dengan database Hive
 class BookService extends GetxService {
   final AppDatabaseHelper _dbHelper = AppDatabaseHelper();
 

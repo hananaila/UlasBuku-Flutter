@@ -1,7 +1,6 @@
 # UlasBuku-Flutter
 
-Aplikasi mobile Android berbasis **Flutter** untuk menulis ulasan buku.
-Pengguna dapat mencari buku, memberikan rating, menyimpan daftar bacaan, dan berinteraksi dengan ulasan pengguna lain.
+Aplikasi mobile berbasis **Flutter** untuk membaca informasi buku, menulis ulasan, memberikan rating, menyimpan daftar bacaan, serta berinteraksi dengan ulasan pengguna lain.
 
 ---
 
@@ -9,35 +8,85 @@ Pengguna dapat mencari buku, memberikan rating, menyimpan daftar bacaan, dan ber
 
 | Fitur | Keterangan |
 |-------|------------|
-| Autentikasi | Login dan registrasi akun pengguna |
-| Pencarian | Cari buku berdasarkan judul atau penulis |
-| Ulasan & Rating | Tulis ulasan dan berikan rating bintang |
-| Suka Ulasan | Menyukai ulasan dari pengguna lain |
-| Daftar Simpan | Simpan buku ke daftar bacaan pribadi |
-| Profil | Lihat profil dan riwayat ulasan sendiri |
-| Kategori | Filter buku berdasarkan genre |
+| Autentikasi | Login, registrasi akun baru, dan edit profil pengguna |
+| Beranda & Kategori | Daftar buku dengan filter berdasarkan genre/kategori |
+| Pencarian | Cari buku berdasarkan judul atau nama penulis |
+| Detail Buku & Penulis | Informasi lengkap buku (sinopsis, ISBN, penerbit, tahun) serta daftar buku per penulis |
+| Ulasan & Rating | Tulis ulasan, beri rating bintang, dan pilih mode anonim |
+| Interaksi Ulasan | Sukai (*agree*) ulasan dan kirim balasan (*reply*) pada ulasan pengguna lain |
+| Daftar Simpan | Simpan buku ke daftar bacaan pribadi (*bookmark*) |
+| Profil & Riwayat | Lihat profil pengguna dan riwayat ulasan yang pernah dibuat |
 
 ---
 
 ## Teknologi
 
-- **Bahasa** : Dart
-- **Framework / UI** : Flutter (Material 3)
-- **Database** : SQLite (`sqflite` & `sqflite_common_ffi`)
-- **Arsitektur** : MVC + GetX (`GetMaterialApp`, `GetxController`, `Bindings`, `AppPages`)
-- **Tools** : Android Studio / Flutter SDK
+- **Bahasa** : Dart (`^3.12.1`)
+- **Framework / UI** : Flutter (`3.44.1`, Material 3)
+- **Database** : Hive (`hive` & `hive_flutter`) dengan data awal dari `assets/books.json`
+- **State Management & Routing** : GetX (`GetMaterialApp`, `GetxController`, `Bindings`, `AppPages`)
+- **Tools** : Android Studio / VS Code / Flutter SDK
+
+---
+
+## Tampilan Aplikasi (Screenshots)
+
+Simpan hasil screenshot ke dalam folder `screenshots/` dengan nama file berikut agar otomatis tampil di README:
+
+### 1. Autentikasi & Beranda
+| Splash Screen | Login | Register | Beranda |
+|:---:|:---:|:---:|:---:|
+| ![Splash Screen](screenshots/01_splash.png) | ![Login](screenshots/02_login.png) | ![Register](screenshots/03_register.png) | ![Beranda](screenshots/04_home.png) |
+
+### 2. Eksplorasi & Detail Buku
+| Pencarian | Detail Buku | Tambah Ulasan | Semua Ulasan & Balasan |
+|:---:|:---:|:---:|:---:|
+| ![Pencarian](screenshots/05_search.png) | ![Detail Buku](screenshots/06_book_detail.png) | ![Tambah Ulasan](screenshots/07_add_review.png) | ![Semua Ulasan](screenshots/08_all_reviews.png) |
+
+### 3. Penulis, Simpanan & Profil
+| Buku per Penulis | Daftar Simpan | Profil | Riwayat Ulasan |
+|:---:|:---:|:---:|:---:|
+| ![Buku per Penulis](screenshots/09_author_books.png) | ![Daftar Simpan](screenshots/10_saved_books.png) | ![Profil](screenshots/11_profile.png) | ![Riwayat Ulasan](screenshots/12_review_history.png) |
+
+---
+
+## Struktur Proyek
+
+```text
+lib/
+├── main.dart
+└── app/
+    ├── bindings/      # Dependency injection GetX
+    ├── controllers/   # Logika state & aksi pengguna
+    ├── models/        # Model Book, Category, Review, Reply, User
+    ├── routes/        # Definisi rute & halaman GetX
+    ├── services/      # AppDatabaseHelper (Hive) & BookService
+    ├── theme/         # Warna & tema aplikasi
+    ├── views/         # 13 halaman antarmuka aplikasi
+    └── widgets/       # Komponen UI reusable & maskot Buki
+```
 
 ---
 
 ## Cara Menjalankan
 
-1. Clone repository ini
+1. Clone repository ini:
    ```bash
    git clone https://github.com/hananaila/UlasBuku-Flutter.git
    ```
-2. Jalankan `flutter pub get`
-3. Buka project di **Android Studio** atau terminal
-4. Jalankan di emulator atau perangkat Android (`flutter run`)
+2. Masuk ke folder project dan unduh dependensi:
+   ```bash
+   cd UlasBuku-Flutter
+   flutter pub get
+   ```
+3. Hubungkan perangkat Android atau jalankan emulator, lalu jalankan aplikasi:
+   ```bash
+   flutter run
+   ```
+
+### Akun Demo
+- **Email:** `feizia@ulasbuku.id`
+- **Password:** `password123`
 
 ---
 
@@ -52,9 +101,6 @@ Pengguna dapat mencari buku, memberikan rating, menyimpan daftar bacaan, dan ber
 
 ---
 
----
-
 <div align="center">
   <sub>Project ini dibuat untuk keperluan tugas mata kuliah Pemrograman Mobile.</sub>
 </div>
-
