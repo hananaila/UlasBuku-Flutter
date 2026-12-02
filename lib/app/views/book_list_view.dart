@@ -7,10 +7,6 @@ import '../routes/app_routes.dart';
 import '../theme/app_colors.dart';
 import '../widgets/book_widgets.dart';
 
-// ─────────────────────────────────────────────────────────────────────────────
-// HOME / BERANDA VIEW (MVC + GetX)
-// Urutan: Greeting → Kategori → Buku Paling Banyak Diulas → Penulis → Genre Spesifik
-// ─────────────────────────────────────────────────────────────────────────────
 class BookListView extends GetView<BookController> {
   const BookListView({super.key});
 
@@ -93,18 +89,14 @@ class BookListView extends GetView<BookController> {
 
         final firstName =
             (currentUser?.name.split(' ').firstOrNull ?? '').isNotEmpty
-                ? currentUser!.name.split(' ').first
-                : 'Pembaca';
+            ? currentUser!.name.split(' ').first
+            : 'Pembaca';
 
         return ListView(
           padding: const EdgeInsets.only(bottom: 32),
           children: [
-            // 1. GREETING HEADER
             Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 24,
-                vertical: 8,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -130,7 +122,6 @@ class BookListView extends GetView<BookController> {
               ),
             ),
 
-            // 2. PILIHAN KATEGORI
             SizedBox(
               height: 48,
               child: ListView.separated(
@@ -164,10 +155,7 @@ class BookListView extends GetView<BookController> {
             const SizedBox(height: 10),
 
             if (selectedCategoryId == null) ...[
-              // 3. SECTION: BUKU PALING BANYAK DIULAS
-              const HomeSectionHeader(
-                title: 'Buku Paling Banyak Diulas',
-              ),
+              const HomeSectionHeader(title: 'Buku Paling Banyak Diulas'),
               SizedBox(
                 height: 274,
                 child: ListView.separated(
@@ -186,7 +174,6 @@ class BookListView extends GetView<BookController> {
               ),
               const SizedBox(height: 14),
 
-              // 4. SECTION: PENULIS POPULER
               const HomeSectionHeader(title: 'Penulis Populer'),
               SizedBox(
                 height: 120,
@@ -210,12 +197,12 @@ class BookListView extends GetView<BookController> {
               const SizedBox(height: 14),
             ],
 
-            // 5. SECTION: KATEGORI REKOMENDASI
             for (final cat in categoriesToDisplay) ...[
               Builder(
                 builder: (context) {
-                  final booksForCat =
-                      allBooks.where((b) => b.categoryId == cat.id).toList();
+                  final booksForCat = allBooks
+                      .where((b) => b.categoryId == cat.id)
+                      .toList();
                   if (booksForCat.isEmpty) {
                     return const SizedBox.shrink();
                   }
@@ -269,10 +256,7 @@ class _TwoColumnBookGrid extends StatelessWidget {
   final List<Book> books;
   final ValueChanged<Book> onBookClick;
 
-  const _TwoColumnBookGrid({
-    required this.books,
-    required this.onBookClick,
-  });
+  const _TwoColumnBookGrid({required this.books, required this.onBookClick});
 
   @override
   Widget build(BuildContext context) {

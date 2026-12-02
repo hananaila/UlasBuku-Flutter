@@ -8,17 +8,14 @@ import 'book_controller.dart';
 class AuthController extends GetxController {
   final BookController _bookController = Get.find<BookController>();
 
-  // Form keys untuk validasi Form sesuai standar MVC GetX
   final GlobalKey<FormState> loginFormKey = GlobalKey<FormState>();
   final GlobalKey<FormState> registerFormKey = GlobalKey<FormState>();
 
-  // Controller Login
   final TextEditingController loginIdentifierController =
       TextEditingController();
   final TextEditingController loginPasswordController = TextEditingController();
   final RxBool loginPasswordVisible = false.obs;
 
-  // Controller Register
   final TextEditingController regNameController = TextEditingController();
   final TextEditingController regUsernameController = TextEditingController();
   final TextEditingController regEmailController = TextEditingController();
@@ -55,8 +52,6 @@ class AuthController extends GetxController {
   void toggleRegConfirmPasswordVisibility() {
     regConfirmPasswordVisible.value = !regConfirmPasswordVisible.value;
   }
-
-  // --- VALIDATOR ---
 
   String? validateIdentifier(String? value) {
     if (value == null || value.trim().isEmpty) {
@@ -105,8 +100,6 @@ class AuthController extends GetxController {
     }
     return null;
   }
-
-  // --- AKSI ---
 
   void submitLogin() {
     if (!(loginFormKey.currentState?.validate() ?? false)) return;

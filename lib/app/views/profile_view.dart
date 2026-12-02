@@ -138,7 +138,6 @@ class ProfileView extends GetView<BookController> {
           children: [
             const SizedBox(height: 12),
 
-            // ── 2. PROFILE CARD ──
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
               padding: const EdgeInsets.all(20),
@@ -156,7 +155,6 @@ class ProfileView extends GetView<BookController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  // Avatar Initial
                   Container(
                     width: 76,
                     height: 76,
@@ -278,7 +276,6 @@ class ProfileView extends GetView<BookController> {
 
             const SizedBox(height: 20),
 
-            // ── 3. HISTORI ULASAN SAYA TITLE ──
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
               child: Row(
@@ -307,7 +304,6 @@ class ProfileView extends GetView<BookController> {
               ),
             ),
 
-            // ── 4. HISTORI LIST ──
             if (userHistory.isEmpty)
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 24, vertical: 16),
@@ -315,10 +311,7 @@ class ProfileView extends GetView<BookController> {
                   child: Text(
                     'Belum ada ulasan yang kamu tulis. Mulai ulas buku favoritmu!',
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: AppColors.textMuted,
-                      fontSize: 13,
-                    ),
+                    style: TextStyle(color: AppColors.textMuted, fontSize: 13),
                   ),
                 ),
               )
@@ -337,22 +330,22 @@ class ProfileView extends GetView<BookController> {
                     final item = userHistory[index];
                     return switch (item) {
                       ReviewHistoryItem() => ProfileReviewCard(
-                          key: ValueKey('review_${item.review.id}'),
-                          book: item.book,
-                          review: item.review,
-                          width: 260,
-                          margin: EdgeInsets.zero,
-                          onClick: () => _openBookDetail(item.book),
-                        ),
+                        key: ValueKey('review_${item.review.id}'),
+                        book: item.book,
+                        review: item.review,
+                        width: 260,
+                        margin: EdgeInsets.zero,
+                        onClick: () => _openBookDetail(item.book),
+                      ),
                       ReplyHistoryItem() => ProfileReplyCard(
-                          key: ValueKey('reply_${item.reply.id}'),
-                          book: item.book,
-                          review: item.originalReview,
-                          reply: item.reply,
-                          width: 260,
-                          margin: EdgeInsets.zero,
-                          onClick: () => _openBookDetail(item.book),
-                        ),
+                        key: ValueKey('reply_${item.reply.id}'),
+                        book: item.book,
+                        review: item.originalReview,
+                        reply: item.reply,
+                        width: 260,
+                        margin: EdgeInsets.zero,
+                        onClick: () => _openBookDetail(item.book),
+                      ),
                     };
                   },
                 ),
@@ -360,7 +353,6 @@ class ProfileView extends GetView<BookController> {
 
             const SizedBox(height: 20),
 
-            // ── 5. BUKU DISIMPAN SECTION ──
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
               child: Row(
@@ -396,10 +388,7 @@ class ProfileView extends GetView<BookController> {
                   child: Text(
                     'Belum ada buku yang disimpan. Simpan buku favoritmu!',
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: AppColors.textMuted,
-                      fontSize: 13,
-                    ),
+                    style: TextStyle(color: AppColors.textMuted, fontSize: 13),
                   ),
                 ),
               )
@@ -443,12 +432,10 @@ class _EditProfileDialog extends StatefulWidget {
     String username,
     String bio,
     String favGenre,
-  ) onSave;
+  )
+  onSave;
 
-  const _EditProfileDialog({
-    required this.currentUser,
-    required this.onSave,
-  });
+  const _EditProfileDialog({required this.currentUser, required this.onSave});
 
   @override
   State<_EditProfileDialog> createState() => _EditProfileDialogState();
@@ -464,13 +451,13 @@ class _EditProfileDialogState extends State<_EditProfileDialog> {
   @override
   void initState() {
     super.initState();
-    _nameController =
-        TextEditingController(text: widget.currentUser?.name ?? '');
+    _nameController = TextEditingController(
+      text: widget.currentUser?.name ?? '',
+    );
     _usernameController = TextEditingController(
       text: widget.currentUser?.username ?? '@feizia_reads',
     );
-    _bioController =
-        TextEditingController(text: widget.currentUser?.bio ?? '');
+    _bioController = TextEditingController(text: widget.currentUser?.bio ?? '');
     _genreController = TextEditingController(
       text: widget.currentUser?.favoriteGenre ?? 'Sastra & Drama',
     );

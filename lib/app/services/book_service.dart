@@ -3,17 +3,13 @@ import 'package:get/get.dart';
 import '../models/book_models.dart';
 import 'app_database_helper.dart';
 
-// Service ini jadi penghubung antara Controller dan database SQLite
-// Semua operasi data (buku, user, review, bookmark) lewat sini
 class BookService extends GetxService {
   final AppDatabaseHelper _dbHelper = AppDatabaseHelper();
 
-  // Cache lokal biar nggak perlu query database terus-terusan
   final List<Category> _categories = <Category>[];
   final List<Book> _books = <Book>[];
   bool _isInitialized = false;
 
-  // Cache untuk data user yang sedang login
   final List<User> _users = <User>[];
   User? _currentUser;
 
@@ -67,18 +63,19 @@ class BookService extends GetxService {
 
   User? getCurrentUser() => _currentUser;
 
-  /// Login menggunakan email ATAU username (tanpa '@'), tidak case-sensitive.
   User? login(String identifier, String pass) {
     final trimmed = identifier.trim();
-    final trimmedNoAt =
-        trimmed.startsWith('@') ? trimmed.substring(1) : trimmed;
+    final trimmedNoAt = trimmed.startsWith('@')
+        ? trimmed.substring(1)
+        : trimmed;
 
     for (final u in _users) {
-      final userNoAt =
-          u.username.startsWith('@') ? u.username.substring(1) : u.username;
+      final userNoAt = u.username.startsWith('@')
+          ? u.username.substring(1)
+          : u.username;
       final matchesIdentity =
           u.email.toLowerCase() == trimmed.toLowerCase() ||
-              userNoAt.toLowerCase() == trimmedNoAt.toLowerCase();
+          userNoAt.toLowerCase() == trimmedNoAt.toLowerCase();
       if (matchesIdentity && u.password == pass) {
         _currentUser = u;
         return u;
@@ -87,8 +84,6 @@ class BookService extends GetxService {
     return null;
   }
 
-  /// Register dengan username eksplisit.
-  /// Mengembalikan null jika email atau username sudah terdaftar.
   Future<User?> register({
     required String name,
     required String username,
@@ -101,11 +96,14 @@ class BookService extends GetxService {
         '@${cleanUsername.toLowerCase().replaceAll(' ', '_')}';
     final trimmedEmail = email.trim();
 
-    if (_users.any((u) => u.email.toLowerCase() == trimmedEmail.toLowerCase())) {
+    if (_users.any(
+      (u) => u.email.toLowerCase() == trimmedEmail.toLowerCase(),
+    )) {
       return null;
     }
-    if (_users
-        .any((u) => u.username.toLowerCase() == trimmedUsername.toLowerCase())) {
+    if (_users.any(
+      (u) => u.username.toLowerCase() == trimmedUsername.toLowerCase(),
+    )) {
       return null;
     }
 
@@ -118,14 +116,16 @@ class BookService extends GetxService {
       username: trimmedUsername,
       bio: 'Pembaca aktif UlasBuku',
       joinedDate: 'Oktober 2026',
-      favoriteGenre:
-          favoriteGenre.trim().isEmpty ? 'Semua Genre' : favoriteGenre,
+      favoriteGenre: favoriteGenre.trim().isEmpty
+          ? 'Semua Genre'
+          : favoriteGenre,
       bookmarkedBookIds: <int>[],
     );
 
     final insertedId = await _dbHelper.insertUser(newUser);
-    final finalUser =
-        insertedId > 0 ? newUser.copyWith(id: insertedId) : newUser;
+    final finalUser = insertedId > 0
+        ? newUser.copyWith(id: insertedId)
+        : newUser;
 
     _users.add(finalUser);
     _currentUser = finalUser;
@@ -166,8 +166,8 @@ class BookService extends GetxService {
         final updatedReviews = book.reviews.map((review) {
           final newReviewer =
               review.reviewerName.toLowerCase() == oldName.toLowerCase()
-                  ? updatedUser.name
-                  : review.reviewerName;
+              ? updatedUser.name
+              : review.reviewerName;
           final updatedReplies = review.replies.map((reply) {
             return reply.replierName.toLowerCase() == oldName.toLowerCase()
                 ? reply.copyWith(replierName: updatedUser.name)
@@ -271,8 +271,9 @@ class BookService extends GetxService {
         int newAgreeCount;
         if (alreadyLiked) {
           userIds.remove(user.id);
-          newAgreeCount =
-              (oldReview.agreeCount - 1) < 0 ? 0 : oldReview.agreeCount - 1;
+          newAgreeCount = (oldReview.agreeCount - 1) < 0
+              ? 0
+              : oldReview.agreeCount - 1;
         } else {
           userIds.add(user.id);
           newAgreeCount = oldReview.agreeCount + 1;

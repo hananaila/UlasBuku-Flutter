@@ -58,10 +58,7 @@ class MainView extends GetView<BookController> {
               onDestinationSelected: controller.changeTab,
               destinations: [
                 for (final tab in MainTab.values)
-                  NavigationDestination(
-                    icon: Icon(tab.icon),
-                    label: tab.label,
-                  ),
+                  NavigationDestination(icon: Icon(tab.icon), label: tab.label),
               ],
             ),
           ),

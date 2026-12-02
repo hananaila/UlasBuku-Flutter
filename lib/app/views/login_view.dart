@@ -7,10 +7,6 @@ import '../routes/app_routes.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 
-// ─────────────────────────────────────────────────────────────────────────────
-// LOGIN VIEW (MVC + GetX)
-// Mendukung identifier: email ATAU username (dengan/tanpa '@')
-// ─────────────────────────────────────────────────────────────────────────────
 class LoginView extends GetView<AuthController> {
   const LoginView({super.key});
 
@@ -28,7 +24,6 @@ class LoginView extends GetView<AuthController> {
               children: [
                 const SizedBox(height: 36),
 
-                // Header: tombol back kiri, judul tengah
                 Stack(
                   alignment: Alignment.center,
                   children: [
@@ -78,7 +73,6 @@ class LoginView extends GetView<AuthController> {
 
                 const SizedBox(height: 28),
 
-                // ── USERNAME / EMAIL ──
                 const Text(
                   'Username atau Email',
                   style: TextStyle(
@@ -105,7 +99,6 @@ class LoginView extends GetView<AuthController> {
 
                 const SizedBox(height: 14),
 
-                // ── PASSWORD ──
                 const Text(
                   'Kata Sandi',
                   style: TextStyle(
@@ -141,7 +134,6 @@ class LoginView extends GetView<AuthController> {
                   ),
                 ),
 
-                // ── ERROR BANNER ──
                 Obx(() {
                   final error = controller.authError.value;
                   if (error == null) return const SizedBox.shrink();
@@ -183,7 +175,6 @@ class LoginView extends GetView<AuthController> {
 
                 const SizedBox(height: 28),
 
-                // ── TOMBOL MASUK ──
                 SizedBox(
                   width: double.infinity,
                   height: 52,

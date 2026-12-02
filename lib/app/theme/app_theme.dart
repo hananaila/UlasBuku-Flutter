@@ -67,7 +67,6 @@ class AppTheme {
     );
   }
 
-  /// Style konsisten untuk semua InputDecoration di UlasBuku (setara ulasBukuTextFieldColors)
   static InputDecoration inputDecoration({
     String? hintText,
     String? labelText,
@@ -87,26 +86,22 @@ class AppTheme {
       suffixIcon: suffixIcon,
       filled: true,
       fillColor: AppColors.softGray,
-      hintStyle: hintStyle ??
+      hintStyle:
+          hintStyle ??
           const TextStyle(
             color: AppColors.textMuted,
             fontSize: 13,
             fontWeight: FontWeight.w400,
           ),
-      labelStyle: const TextStyle(
-        color: AppColors.textSecondary,
-        fontSize: 14,
-      ),
+      labelStyle: const TextStyle(color: AppColors.textSecondary, fontSize: 14),
       floatingLabelStyle: const TextStyle(
         color: AppColors.textPrimary,
         fontSize: 13,
         fontWeight: FontWeight.w600,
       ),
-      errorStyle: const TextStyle(
-        color: AppColors.coralRed,
-        fontSize: 11,
-      ),
-      contentPadding: contentPadding ??
+      errorStyle: const TextStyle(color: AppColors.coralRed, fontSize: 11),
+      contentPadding:
+          contentPadding ??
           const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       enabledBorder: OutlineInputBorder(
         borderRadius: radius,

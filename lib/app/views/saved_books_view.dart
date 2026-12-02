@@ -6,7 +6,6 @@ import '../routes/app_routes.dart';
 import '../theme/app_colors.dart';
 import '../widgets/book_widgets.dart';
 
-/// Halaman buat nampilin semua buku yang sudah di-bookmark user (MVC + GetX).
 class SavedBooksView extends GetView<BookController> {
   const SavedBooksView({super.key});
 
@@ -17,7 +16,6 @@ class SavedBooksView extends GetView<BookController> {
       body: SafeArea(
         child: Column(
           children: [
-            // Header
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
               child: Row(

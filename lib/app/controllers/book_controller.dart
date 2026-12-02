@@ -4,9 +4,6 @@ import 'package:get/get.dart';
 import '../models/book_models.dart';
 import '../services/book_service.dart';
 
-// ─────────────────────────────────────────────────────────────────────────────
-// NAVIGASI TAB UTAMA — Beranda | Cari | Profil
-// ─────────────────────────────────────────────────────────────────────────────
 enum MainTab {
   katalog('Beranda', Icons.auto_stories),
   search('Cari', Icons.search),
@@ -17,8 +14,6 @@ enum MainTab {
   const MainTab(this.label, this.icon);
 }
 
-/// Helper navigasi kembali yang aman untuk GetX 4.x agar tidak salah
-/// menutup snackbar yang sedang aktif (menggunakan Navigator pop langsung).
 void tutup<T>([T? result]) {
   Get.key.currentState?.pop<T>(result);
 }
@@ -26,7 +21,6 @@ void tutup<T>([T? result]) {
 class BookController extends GetxController {
   final BookService _service = Get.find<BookService>();
 
-  // State reaktif (.obs)
   final RxList<Category> categories = <Category>[].obs;
   final RxList<Book> books = <Book>[].obs;
   final RxBool isLoading = true.obs;
@@ -58,14 +52,13 @@ class BookController extends GetxController {
     super.onClose();
   }
 
-  // --- COMPUTED GETTERS ---
-
   List<Book> get filteredBooks {
     final q = searchQuery.value.toLowerCase();
     final catId = selectedCategoryId.value;
     return books.where((book) {
       final matchesCategory = catId == null || book.categoryId == catId;
-      final matchesQuery = searchQuery.value.trim().isEmpty ||
+      final matchesQuery =
+          searchQuery.value.trim().isEmpty ||
           book.title.toLowerCase().contains(q) ||
           book.author.toLowerCase().contains(q) ||
           book.isbn.toLowerCase().contains(q);
@@ -98,8 +91,6 @@ class BookController extends GetxController {
     return _service.getBookById(id);
   }
 
-  // --- LOAD DATA ---
-
   Future<void> loadBooks() async {
     isLoading.value = true;
     errorMessage.value = null;
@@ -115,8 +106,6 @@ class BookController extends GetxController {
     }
   }
 
-  // --- TAB NAVIGASI ---
-
   void changeTab(int index) {
     if (activeTabIndex.value == MainTab.search.index &&
         index != MainTab.search.index) {
@@ -124,8 +113,6 @@ class BookController extends GetxController {
     }
     activeTabIndex.value = index;
   }
-
-  // --- AUTENTIKASI ---
 
   bool login(String identifier, String pass) {
     authError.value = null;
@@ -218,8 +205,6 @@ class BookController extends GetxController {
     }
   }
 
-  // --- BOOKMARK & FAVORIT ---
-
   Future<bool> toggleBookmark(int bookId) async {
     final result = await _service.toggleBookmark(bookId);
     currentUser.value = _service.getCurrentUser()?.copyWith();
@@ -228,8 +213,6 @@ class BookController extends GetxController {
   }
 
   bool isBookmarked(int bookId) => _service.isBookmarked(bookId);
-
-  // --- PENCARIAN & KATEGORI ---
 
   void onSearchQueryChange(String query) {
     searchQuery.value = query;
@@ -245,8 +228,9 @@ class BookController extends GetxController {
   }
 
   void onCategorySelect(int? categoryId) {
-    selectedCategoryId.value =
-        selectedCategoryId.value == categoryId ? null : categoryId;
+    selectedCategoryId.value = selectedCategoryId.value == categoryId
+        ? null
+        : categoryId;
   }
 
   void selectBook(Book book) {
@@ -256,8 +240,6 @@ class BookController extends GetxController {
   void clearSelectedBook() {
     selectedBook.value = null;
   }
-
-  // --- INTERAKSI ULASAN ---
 
   Future<void> toggleAgree(int reviewId) async {
     final success = await _service.toggleAgree(reviewId);
@@ -299,8 +281,8 @@ class BookController extends GetxController {
     final nameToUse = isAnonymous
         ? 'Pengulas Anonim'
         : (reviewerName.trim().isEmpty
-            ? (currentUser.value?.name ?? 'Pembaca')
-            : reviewerName);
+              ? (currentUser.value?.name ?? 'Pembaca')
+              : reviewerName);
     final review = await _service.addReview(
       bookId: bookId,
       reviewerName: nameToUse,

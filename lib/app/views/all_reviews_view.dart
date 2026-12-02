@@ -6,7 +6,6 @@ import '../models/book_models.dart';
 import '../theme/app_colors.dart';
 import '../widgets/book_widgets.dart';
 
-/// Halaman buat nampilin semua ulasan dari sebuah buku (MVC + GetX).
 class AllReviewsView extends GetView<BookController> {
   const AllReviewsView({super.key});
 
@@ -20,7 +19,6 @@ class AllReviewsView extends GetView<BookController> {
       body: SafeArea(
         child: Column(
           children: [
-            // Header
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
               child: Row(
@@ -48,7 +46,8 @@ class AllReviewsView extends GetView<BookController> {
 
             Expanded(
               child: Obx(() {
-                final activeBook = (argBook != null
+                final activeBook =
+                    (argBook != null
                         ? controller.getBookById(argBook.id)
                         : null) ??
                     controller.selectedBook.value ??
@@ -81,8 +80,7 @@ class AllReviewsView extends GetView<BookController> {
                         controller.addReply(
                           reviewId: review.id,
                           replyText: replyText,
-                          replierName:
-                              currentUser?.name ?? 'Pembaca UlasBuku',
+                          replierName: currentUser?.name ?? 'Pembaca UlasBuku',
                         );
                       },
                     );

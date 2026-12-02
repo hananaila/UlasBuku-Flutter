@@ -7,9 +7,6 @@ import '../routes/app_routes.dart';
 import '../theme/app_colors.dart';
 import '../widgets/book_widgets.dart';
 
-// ─────────────────────────────────────────────────────────────────────────────
-// BOOK DETAIL VIEW (MVC + GetX)
-// ─────────────────────────────────────────────────────────────────────────────
 class BookDetailView extends GetView<BookController> {
   const BookDetailView({super.key});
 
@@ -20,9 +17,8 @@ class BookDetailView extends GetView<BookController> {
     final screenWidth = MediaQuery.of(context).size.width;
 
     return Obx(() {
-      final activeBook = (argBook != null
-              ? controller.getBookById(argBook.id)
-              : null) ??
+      final activeBook =
+          (argBook != null ? controller.getBookById(argBook.id) : null) ??
           controller.selectedBook.value ??
           argBook;
 
@@ -33,8 +29,9 @@ class BookDetailView extends GetView<BookController> {
         );
       }
 
-      final isBookmarked =
-          controller.bookmarkedBooks.any((b) => b.id == activeBook.id);
+      final isBookmarked = controller.bookmarkedBooks.any(
+        (b) => b.id == activeBook.id,
+      );
       final currentUser = controller.currentUser.value;
 
       return Scaffold(
@@ -64,8 +61,9 @@ class BookDetailView extends GetView<BookController> {
               onPressed: () => controller.toggleBookmark(activeBook.id),
               icon: Icon(
                 isBookmarked ? Icons.bookmark : Icons.bookmark_border,
-                color:
-                    isBookmarked ? AppColors.vividBlue : AppColors.textPrimary,
+                color: isBookmarked
+                    ? AppColors.vividBlue
+                    : AppColors.textPrimary,
               ),
               tooltip: 'Simpan',
             ),
@@ -74,7 +72,6 @@ class BookDetailView extends GetView<BookController> {
         body: ListView(
           padding: const EdgeInsets.only(bottom: 32),
           children: [
-            // 1. HEADER KARTU
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
               child: Container(
@@ -118,8 +115,9 @@ class BookDetailView extends GetView<BookController> {
                                     errorBuilder: (_, _, _) => Center(
                                       child: Icon(
                                         Icons.auto_stories,
-                                        color: AppColors.textPrimary
-                                            .withValues(alpha: 0.7),
+                                        color: AppColors.textPrimary.withValues(
+                                          alpha: 0.7,
+                                        ),
                                         size: 44,
                                       ),
                                     ),
@@ -127,8 +125,9 @@ class BookDetailView extends GetView<BookController> {
                                 : Center(
                                     child: Icon(
                                       Icons.auto_stories,
-                                      color: AppColors.textPrimary
-                                          .withValues(alpha: 0.7),
+                                      color: AppColors.textPrimary.withValues(
+                                        alpha: 0.7,
+                                      ),
                                       size: 44,
                                     ),
                                   ),
@@ -157,7 +156,6 @@ class BookDetailView extends GetView<BookController> {
                     ),
                     const SizedBox(height: 10),
 
-                    // ISBN Pill
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 12,
@@ -190,7 +188,6 @@ class BookDetailView extends GetView<BookController> {
                     ),
                     const SizedBox(height: 12),
 
-                    // Rating + Jumlah Ulasan
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -223,7 +220,6 @@ class BookDetailView extends GetView<BookController> {
                     ),
                     const SizedBox(height: 14),
 
-                    // Metadata pills (Penerbit & Tahun)
                     Wrap(
                       spacing: 8,
                       runSpacing: 8,
@@ -271,7 +267,6 @@ class BookDetailView extends GetView<BookController> {
                     ),
                     const SizedBox(height: 16),
 
-                    // Tombol Tulis Ulasan
                     SizedBox(
                       width: double.infinity,
                       height: 46,
@@ -307,7 +302,6 @@ class BookDetailView extends GetView<BookController> {
               ),
             ),
 
-            // 2. SINOPSIS
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
               child: Column(
@@ -335,7 +329,6 @@ class BookDetailView extends GetView<BookController> {
               ),
             ),
 
-            // 3. HEADER DAFTAR ULASAN
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
               child: Row(
@@ -379,7 +372,6 @@ class BookDetailView extends GetView<BookController> {
               ),
             ),
 
-            // 4. DAFTAR ULASAN
             if (activeBook.reviews.isEmpty)
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 24, vertical: 20),
@@ -387,10 +379,7 @@ class BookDetailView extends GetView<BookController> {
                   child: Text(
                     'Belum ada ulasan. Jadilah yang pertama!',
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: AppColors.textMuted,
-                      fontSize: 13,
-                    ),
+                    style: TextStyle(color: AppColors.textMuted, fontSize: 13),
                   ),
                 ),
               )

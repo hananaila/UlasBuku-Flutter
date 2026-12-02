@@ -7,7 +7,6 @@ import '../routes/app_routes.dart';
 import '../theme/app_colors.dart';
 import '../widgets/book_widgets.dart';
 
-/// Halaman yang nampilin seluruh histori aktivitas user (MVC + GetX).
 class ReviewHistoryView extends GetView<BookController> {
   const ReviewHistoryView({super.key});
 
@@ -18,7 +17,6 @@ class ReviewHistoryView extends GetView<BookController> {
       body: SafeArea(
         child: Column(
           children: [
-            // Header
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
               child: Row(
@@ -68,30 +66,30 @@ class ReviewHistoryView extends GetView<BookController> {
                     final item = userHistory[index];
                     return switch (item) {
                       ReviewHistoryItem() => ProfileReviewCard(
-                          key: ValueKey('review_${item.review.id}'),
-                          book: item.book,
-                          review: item.review,
-                          onClick: () {
-                            controller.selectBook(item.book);
-                            Get.toNamed(
-                              AppRoutes.bookDetail,
-                              arguments: item.book,
-                            );
-                          },
-                        ),
+                        key: ValueKey('review_${item.review.id}'),
+                        book: item.book,
+                        review: item.review,
+                        onClick: () {
+                          controller.selectBook(item.book);
+                          Get.toNamed(
+                            AppRoutes.bookDetail,
+                            arguments: item.book,
+                          );
+                        },
+                      ),
                       ReplyHistoryItem() => ProfileReplyCard(
-                          key: ValueKey('reply_${item.reply.id}'),
-                          book: item.book,
-                          review: item.originalReview,
-                          reply: item.reply,
-                          onClick: () {
-                            controller.selectBook(item.book);
-                            Get.toNamed(
-                              AppRoutes.bookDetail,
-                              arguments: item.book,
-                            );
-                          },
-                        ),
+                        key: ValueKey('reply_${item.reply.id}'),
+                        book: item.book,
+                        review: item.originalReview,
+                        reply: item.reply,
+                        onClick: () {
+                          controller.selectBook(item.book);
+                          Get.toNamed(
+                            AppRoutes.bookDetail,
+                            arguments: item.book,
+                          );
+                        },
+                      ),
                     };
                   },
                 );

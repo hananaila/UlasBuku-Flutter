@@ -50,7 +50,8 @@ class AddReviewController extends GetxController {
     if (!(formKey.currentState?.validate() ?? false)) return;
 
     final allBooks = _bookController.books;
-    final effectiveId = selectedBookId.value ??
+    final effectiveId =
+        selectedBookId.value ??
         (allBooks.isNotEmpty ? allBooks.first.id : null);
     if (effectiveId == null) {
       Get.snackbar(

@@ -1,12 +1,8 @@
-// Data class sederhana buat nyimpen info kategori buku (misal: Fantasi, Misteri, dll)
 class Category {
   final int id;
   final String name;
 
-  const Category({
-    required this.id,
-    required this.name,
-  });
+  const Category({required this.id, required this.name});
 
   factory Category.fromJson(Map<String, dynamic> json) {
     return Category(
@@ -16,8 +12,6 @@ class Category {
   }
 }
 
-// Satu balasan (reply) dari user ke sebuah review
-// reviewId digunain buat nyambungin reply ini ke review mana
 class Reply {
   final int id;
   final int reviewId;
@@ -60,9 +54,6 @@ class Reply {
   }
 }
 
-// Data class buat nyimpen satu ulasan buku dari user
-// agreeCount dan isAgreedByUser bisa berubah real-time pas user klik agree
-// agreedUserIds nyimpen list ID user yang udah kasih agree, disimpen sebagai JSON di database
 class Review {
   final int id;
   final int bookId;
@@ -88,8 +79,8 @@ class Review {
     List<Reply>? replies,
     required this.date,
     List<int>? agreedUserIds,
-  })  : replies = replies ?? <Reply>[],
-        agreedUserIds = agreedUserIds ?? <int>[];
+  }) : replies = replies ?? <Reply>[],
+       agreedUserIds = agreedUserIds ?? <int>[];
 
   Review copyWith({
     int? id,
@@ -131,7 +122,8 @@ class Review {
       agreeCount: (json['agreeCount'] as num?)?.toInt() ?? 0,
       isAgreedByUser: (json['isAgreedByUser'] as bool?) ?? false,
       isAnonymous: (json['isAnonymous'] as bool?) ?? false,
-      replies: rawReplies
+      replies:
+          rawReplies
               ?.map((e) => Reply.fromJson(e as Map<String, dynamic>))
               .toList() ??
           <Reply>[],
@@ -142,8 +134,6 @@ class Review {
   }
 }
 
-// Data class utama buat representasi satu buku di aplikasi
-// publisher dan releaseYear nullable karena data dari JSON kadang bisa kosong
 class Book {
   final int id;
   final int categoryId;
@@ -169,29 +159,24 @@ class Book {
     List<Review>? reviews,
   }) : reviews = reviews ?? <Review>[];
 
-  // Hitung rata-rata rating dari semua review, kalau belum ada review return 0.0
   double get rating {
     if (reviews.isEmpty) return 0.0;
     final sum = reviews.fold<double>(0.0, (acc, r) => acc + r.userRating);
     return sum / reviews.length;
   }
 
-  // Jumlah total review yang ada di buku ini
   int get totalReviews => reviews.length;
 
-  // Fallback ke publisher default kalau datanya null atau kosong
   String get displayPublisher {
     final p = publisher;
     return (p == null || p.trim().isEmpty) ? 'Gramedia Pustaka Utama' : p;
   }
 
-  // Fallback ke tahun default kalau data tahun rilis null atau kosong
   String get displayReleaseYear {
     final y = releaseYear;
     return (y == null || y.trim().isEmpty) ? '2023' : y;
   }
 
-  // Kalau coverImg kosong, generate URL cover dari Open Library pake ISBN sebagai fallback
   String get displayCoverImg {
     return coverImg.trim().isEmpty
         ? 'https://covers.openlibrary.org/b/isbn/$isbn-M.jpg'
@@ -236,7 +221,8 @@ class Book {
       coverImg: (json['coverImg'] as String?) ?? '',
       publisher: (json['publisher'] as String?) ?? 'Gramedia Pustaka Utama',
       releaseYear: (json['releaseYear'] as String?) ?? '2023',
-      reviews: rawReviews
+      reviews:
+          rawReviews
               ?.map((e) => Review.fromJson(e as Map<String, dynamic>))
               .toList() ??
           <Review>[],
@@ -244,8 +230,6 @@ class Book {
   }
 }
 
-// Data class buat nyimpen info profil user yang login
-// bookmarkedBookIds nyimpen list ID buku yang di-bookmark, disimpen sebagai JSON di database
 class User {
   final int id;
   final String name;
@@ -295,25 +279,18 @@ class User {
   }
 }
 
-// Sealed class buat nampung histori aktivitas user: bisa berupa review atau balasan
-// Dipake di halaman Histori buat nampilin semua riwayat aktivitas user dalam satu list
 sealed class UserHistoryItem {
   Book get book;
 }
 
-// User nulis review ke sebuah buku
 class ReviewHistoryItem extends UserHistoryItem {
   @override
   final Book book;
   final Review review;
 
-  ReviewHistoryItem({
-    required this.book,
-    required this.review,
-  });
+  ReviewHistoryItem({required this.book, required this.review});
 }
 
-// User nulis balasan ke review orang lain di sebuah buku
 class ReplyHistoryItem extends UserHistoryItem {
   @override
   final Book book;

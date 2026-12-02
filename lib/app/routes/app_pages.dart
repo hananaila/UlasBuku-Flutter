@@ -15,10 +15,7 @@ import 'app_routes.dart';
 
 class AppPages {
   static final List<GetPage<dynamic>> pages = <GetPage<dynamic>>[
-    GetPage<dynamic>(
-      name: AppRoutes.splash,
-      page: () => const SplashView(),
-    ),
+    GetPage<dynamic>(name: AppRoutes.splash, page: () => const SplashView()),
     GetPage<dynamic>(
       name: AppRoutes.login,
       page: () => const LoginView(),
@@ -29,10 +26,7 @@ class AppPages {
       page: () => const RegisterView(),
       binding: AuthBinding(),
     ),
-    GetPage<dynamic>(
-      name: AppRoutes.main,
-      page: () => const MainView(),
-    ),
+    GetPage<dynamic>(name: AppRoutes.main, page: () => const MainView()),
     GetPage<dynamic>(
       name: AppRoutes.bookDetail,
       page: () => const BookDetailView(),

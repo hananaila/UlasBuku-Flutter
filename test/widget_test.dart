@@ -9,13 +9,13 @@ void main() {
     Get.reset();
   });
 
-  testWidgets('Splash screen renders UlasBuku title and skip reveals actions',
-      (WidgetTester tester) async {
+  testWidgets('Splash screen renders UlasBuku title and skip reveals actions', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(const UlasBukuApp());
 
     expect(find.text('UlasBuku'), findsOneWidget);
 
-    // Tap to skip splash choreography to final stage
     await tester.tap(find.byType(GestureDetector).first);
     await tester.pumpAndSettle();
 

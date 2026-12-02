@@ -8,15 +8,11 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import '../models/book_models.dart';
 
-// Data class buat nampung hasil parsing JSON dari file books.json di assets
 class SeedDataWrapper {
   final List<Category> categories;
   final List<Book> books;
 
-  SeedDataWrapper({
-    required this.categories,
-    required this.books,
-  });
+  SeedDataWrapper({required this.categories, required this.books});
 
   factory SeedDataWrapper.fromJson(Map<String, dynamic> json) {
     final cats = (json['categories'] as List<dynamic>? ?? <dynamic>[])
@@ -29,17 +25,14 @@ class SeedDataWrapper {
   }
 }
 
-// Class utama buat ngurus database SQLite di aplikasi (ulasbuku.db)
 class AppDatabaseHelper {
   static const String _databaseName = 'ulasbuku.db';
   static const int _databaseVersion = 1;
 
-  // Table Categories
   static const String tableCategories = 'categories';
   static const String colCatId = 'id';
   static const String colCatName = 'name';
 
-  // Table Books
   static const String tableBooks = 'books';
   static const String colBookId = 'id';
   static const String colBookCatId = 'category_id';
@@ -51,7 +44,6 @@ class AppDatabaseHelper {
   static const String colBookPublisher = 'publisher';
   static const String colBookReleaseYear = 'release_year';
 
-  // Table Reviews
   static const String tableReviews = 'reviews';
   static const String colRevId = 'id';
   static const String colRevBookId = 'book_id';
@@ -63,7 +55,6 @@ class AppDatabaseHelper {
   static const String colRevDate = 'date';
   static const String colRevAgreedUserIds = 'agreed_user_ids';
 
-  // Table Replies
   static const String tableReplies = 'replies';
   static const String colRepId = 'id';
   static const String colRepReviewId = 'review_id';
@@ -71,7 +62,6 @@ class AppDatabaseHelper {
   static const String colRepText = 'reply_text';
   static const String colRepDate = 'date';
 
-  // Table Users
   static const String tableUsers = 'users';
   static const String colUserId = 'id';
   static const String colUserName = 'name';
@@ -85,7 +75,6 @@ class AppDatabaseHelper {
 
   Database? _database;
 
-  // Fallback cache untuk Web jika dibuka di browser (Chrome/Edge)
   final List<Category> _webCategories = <Category>[];
   final List<Book> _webBooks = <Book>[];
   final List<User> _webUsers = <User>[];
@@ -206,7 +195,6 @@ class AppDatabaseHelper {
       )
     ''');
 
-    // Seed default user
     final defaultBookmarksJson = jsonEncode(<int>[1, 15, 27, 31, 39]);
     await db.insert(tableUsers, <String, Object?>{
       colUserId: 1,
@@ -214,7 +202,8 @@ class AppDatabaseHelper {
       colUserEmail: 'feizia@ulasbuku.id',
       colUserPassword: 'password123',
       colUserUsername: '@feizia_reads',
-      colUserBio: 'Mahasiswa & penikmat sastra kontemporer serta fiksi spekulatif.',
+      colUserBio:
+          'Mahasiswa & penikmat sastra kontemporer serta fiksi spekulatif.',
       colUserJoined: 'September 2026',
       colUserGenre: 'Sastra & Drama',
       colUserBookmarks: defaultBookmarksJson,
@@ -241,70 +230,52 @@ class AppDatabaseHelper {
       final batch = db.batch();
 
       for (final cat in data.categories) {
-        batch.insert(
-          tableCategories,
-          <String, Object?>{
-            colCatId: cat.id,
-            colCatName: cat.name,
-          },
-          conflictAlgorithm: ConflictAlgorithm.replace,
-        );
+        batch.insert(tableCategories, <String, Object?>{
+          colCatId: cat.id,
+          colCatName: cat.name,
+        }, conflictAlgorithm: ConflictAlgorithm.replace);
       }
 
       for (final book in data.books) {
-        batch.insert(
-          tableBooks,
-          <String, Object?>{
-            colBookId: book.id,
-            colBookCatId: book.categoryId,
-            colBookTitle: book.title,
-            colBookAuthor: book.author,
-            colBookSynopsis: book.synopsis,
-            colBookIsbn: book.isbn,
-            colBookCover: book.displayCoverImg,
-            colBookPublisher: book.displayPublisher,
-            colBookReleaseYear: book.displayReleaseYear,
-          },
-          conflictAlgorithm: ConflictAlgorithm.replace,
-        );
+        batch.insert(tableBooks, <String, Object?>{
+          colBookId: book.id,
+          colBookCatId: book.categoryId,
+          colBookTitle: book.title,
+          colBookAuthor: book.author,
+          colBookSynopsis: book.synopsis,
+          colBookIsbn: book.isbn,
+          colBookCover: book.displayCoverImg,
+          colBookPublisher: book.displayPublisher,
+          colBookReleaseYear: book.displayReleaseYear,
+        }, conflictAlgorithm: ConflictAlgorithm.replace);
 
         for (final review in book.reviews) {
-          batch.insert(
-            tableReviews,
-            <String, Object?>{
-              colRevId: review.id,
-              colRevBookId: review.bookId,
-              colRevName: review.reviewerName,
-              colRevRating: review.userRating,
-              colRevComment: review.comment,
-              colRevAgreeCount: review.agreeCount,
-              colRevIsAnon: review.isAnonymous ? 1 : 0,
-              colRevDate: review.date,
-              colRevAgreedUserIds: jsonEncode(review.agreedUserIds),
-            },
-            conflictAlgorithm: ConflictAlgorithm.replace,
-          );
+          batch.insert(tableReviews, <String, Object?>{
+            colRevId: review.id,
+            colRevBookId: review.bookId,
+            colRevName: review.reviewerName,
+            colRevRating: review.userRating,
+            colRevComment: review.comment,
+            colRevAgreeCount: review.agreeCount,
+            colRevIsAnon: review.isAnonymous ? 1 : 0,
+            colRevDate: review.date,
+            colRevAgreedUserIds: jsonEncode(review.agreedUserIds),
+          }, conflictAlgorithm: ConflictAlgorithm.replace);
 
           for (final reply in review.replies) {
-            batch.insert(
-              tableReplies,
-              <String, Object?>{
-                colRepId: reply.id,
-                colRepReviewId: reply.reviewId,
-                colRepName: reply.replierName,
-                colRepText: reply.replyText,
-                colRepDate: reply.date,
-              },
-              conflictAlgorithm: ConflictAlgorithm.replace,
-            );
+            batch.insert(tableReplies, <String, Object?>{
+              colRepId: reply.id,
+              colRepReviewId: reply.reviewId,
+              colRepName: reply.replierName,
+              colRepText: reply.replyText,
+              colRepDate: reply.date,
+            }, conflictAlgorithm: ConflictAlgorithm.replace);
           }
         }
       }
 
       await batch.commit(noResult: true);
-    } catch (_) {
-      // Abaikan jika gagal seed
-    }
+    } catch (_) {}
   }
 
   Future<List<Category>> getAllCategories() async {
@@ -481,21 +452,17 @@ class AppDatabaseHelper {
   Future<int> insertReview(Review review) async {
     final db = await database;
     if (db == null) return review.id;
-    return db.insert(
-      tableReviews,
-      <String, Object?>{
-        colRevId: review.id,
-        colRevBookId: review.bookId,
-        colRevName: review.reviewerName,
-        colRevRating: review.userRating,
-        colRevComment: review.comment,
-        colRevAgreeCount: review.agreeCount,
-        colRevIsAnon: review.isAnonymous ? 1 : 0,
-        colRevDate: review.date,
-        colRevAgreedUserIds: jsonEncode(review.agreedUserIds),
-      },
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
+    return db.insert(tableReviews, <String, Object?>{
+      colRevId: review.id,
+      colRevBookId: review.bookId,
+      colRevName: review.reviewerName,
+      colRevRating: review.userRating,
+      colRevComment: review.comment,
+      colRevAgreeCount: review.agreeCount,
+      colRevIsAnon: review.isAnonymous ? 1 : 0,
+      colRevDate: review.date,
+      colRevAgreedUserIds: jsonEncode(review.agreedUserIds),
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
 
   Future<int> updateReview(Review review) async {
@@ -520,17 +487,13 @@ class AppDatabaseHelper {
   Future<int> insertReply(Reply reply) async {
     final db = await database;
     if (db == null) return reply.id;
-    return db.insert(
-      tableReplies,
-      <String, Object?>{
-        colRepId: reply.id,
-        colRepReviewId: reply.reviewId,
-        colRepName: reply.replierName,
-        colRepText: reply.replyText,
-        colRepDate: reply.date,
-      },
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
+    return db.insert(tableReplies, <String, Object?>{
+      colRepId: reply.id,
+      colRepReviewId: reply.reviewId,
+      colRepName: reply.replierName,
+      colRepText: reply.replyText,
+      colRepDate: reply.date,
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
 
   Future<void> updateReviewerAndReplierName(

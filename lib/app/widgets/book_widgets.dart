@@ -4,11 +4,6 @@ import '../models/book_models.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 
-// ─────────────────────────────────────────────────────────────────────────────
-// SHARED BOOK & REVIEW WIDGETS (MVC Widgets Layer)
-// Seluruh desain, spacing, radius, dan shadow identik 100% dengan desain awal.
-// ─────────────────────────────────────────────────────────────────────────────
-
 String getCuratedCategoryTitle(String categoryName) {
   switch (categoryName) {
     case 'Fantasi & Petualangan':
@@ -30,11 +25,7 @@ class HomeSectionHeader extends StatelessWidget {
   final String title;
   final VoidCallback? onSeeAll;
 
-  const HomeSectionHeader({
-    super.key,
-    required this.title,
-    this.onSeeAll,
-  });
+  const HomeSectionHeader({super.key, required this.title, this.onSeeAll});
 
   @override
   Widget build(BuildContext context) {
@@ -113,7 +104,6 @@ class CategoryChipPill extends StatelessWidget {
   }
 }
 
-/// Kartu buku vertikal — Apple Books style dengan efek tumpukan halaman
 class BookCardVertical extends StatelessWidget {
   final Book book;
   final VoidCallback onClick;
@@ -140,7 +130,6 @@ class BookCardVertical extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                // Layer paling bawah: halaman-halaman buku
                 Padding(
                   padding: const EdgeInsets.only(left: 4, top: 4),
                   child: ClipRRect(
@@ -155,7 +144,7 @@ class BookCardVertical extends StatelessWidget {
                     child: Container(color: const Color(0xFFEDEAE5)),
                   ),
                 ),
-                // Cover utama
+
                 Container(
                   decoration: BoxDecoration(
                     color: getCategoryColor(book.categoryId),
@@ -194,7 +183,6 @@ class BookCardVertical extends StatelessWidget {
                             ),
                           ),
 
-                        // Rating pill (top-left)
                         Positioned(
                           top: 8,
                           left: 8,
@@ -229,7 +217,6 @@ class BookCardVertical extends StatelessWidget {
                           ),
                         ),
 
-                        // Ulasan pill (bottom-left)
                         if (book.reviews.isNotEmpty)
                           Positioned(
                             bottom: 8,
@@ -370,16 +357,11 @@ class AuthorAvatarCard extends StatelessWidget {
   }
 }
 
-/// Baris buku horizontal untuk halaman Pencarian (cover kiri, detail kanan)
 class BookListRow extends StatelessWidget {
   final Book book;
   final VoidCallback onClick;
 
-  const BookListRow({
-    super.key,
-    required this.book,
-    required this.onClick,
-  });
+  const BookListRow({super.key, required this.book, required this.onClick});
 
   @override
   Widget build(BuildContext context) {
@@ -433,8 +415,9 @@ class BookListRow extends StatelessWidget {
                                   errorBuilder: (_, _, _) => Center(
                                     child: Icon(
                                       Icons.auto_stories,
-                                      color: AppColors.textPrimary
-                                          .withValues(alpha: 0.55),
+                                      color: AppColors.textPrimary.withValues(
+                                        alpha: 0.55,
+                                      ),
                                       size: 28,
                                     ),
                                   ),
@@ -442,8 +425,9 @@ class BookListRow extends StatelessWidget {
                               : Center(
                                   child: Icon(
                                     Icons.auto_stories,
-                                    color: AppColors.textPrimary
-                                        .withValues(alpha: 0.55),
+                                    color: AppColors.textPrimary.withValues(
+                                      alpha: 0.55,
+                                    ),
                                     size: 28,
                                   ),
                                 ),
@@ -523,7 +507,6 @@ class BookListRow extends StatelessWidget {
   }
 }
 
-/// Kartu ulasan + thread balasan inline
 class ReviewThreadCard extends StatefulWidget {
   final Review review;
   final VoidCallback onLikeClick;
@@ -567,8 +550,8 @@ class _ReviewThreadCardState extends State<ReviewThreadCard> {
     final reviewerInitial = review.isAnonymous
         ? '?'
         : (review.reviewerName.isNotEmpty
-            ? review.reviewerName[0].toUpperCase()
-            : '?');
+              ? review.reviewerName[0].toUpperCase()
+              : '?');
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
@@ -587,7 +570,6 @@ class _ReviewThreadCardState extends State<ReviewThreadCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Header Reviewer
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -683,7 +665,6 @@ class _ReviewThreadCardState extends State<ReviewThreadCard> {
           ),
           const SizedBox(height: 12),
 
-          // Aksi: Suka & Balas
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -743,7 +724,6 @@ class _ReviewThreadCardState extends State<ReviewThreadCard> {
             ],
           ),
 
-          // Thread Balasan
           if (review.replies.isNotEmpty) ...[
             const SizedBox(height: 10),
             Container(
@@ -792,7 +772,6 @@ class _ReviewThreadCardState extends State<ReviewThreadCard> {
             ),
           ],
 
-          // Input Balasan Inline
           if (_isReplying) ...[
             const SizedBox(height: 10),
             Row(
@@ -854,7 +833,6 @@ class _ReviewThreadCardState extends State<ReviewThreadCard> {
   }
 }
 
-/// Kartu ulasan milik user pada Profil & Histori Ulasan
 class ProfileReviewCard extends StatelessWidget {
   final Book book;
   final Review review;
@@ -949,7 +927,6 @@ class ProfileReviewCard extends StatelessWidget {
   }
 }
 
-/// Kartu balasan milik user pada Profil & Histori Ulasan
 class ProfileReplyCard extends StatelessWidget {
   final Book book;
   final Review review;

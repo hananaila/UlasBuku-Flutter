@@ -1,17 +1,11 @@
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 
-/// Maskot Resmi UlasBuku: "Buki"
-/// Dilengkapi animasi idle bernapas halus dan kedipan mata natural.
 class BukiMascot extends StatefulWidget {
   final double size;
   final bool animate;
 
-  const BukiMascot({
-    super.key,
-    this.size = 160,
-    this.animate = true,
-  });
+  const BukiMascot({super.key, this.size = 160, this.animate = true});
 
   @override
   State<BukiMascot> createState() => _BukiMascotState();
@@ -52,10 +46,7 @@ class _BukiMascotState extends State<BukiMascot> with TickerProviderStateMixin {
         tween: Tween<double>(begin: 0.08, end: 1.0),
         weight: 120,
       ),
-      TweenSequenceItem<double>(
-        tween: ConstantTween<double>(1.0),
-        weight: 280,
-      ),
+      TweenSequenceItem<double>(tween: ConstantTween<double>(1.0), weight: 280),
     ]).animate(_blinkController);
 
     if (widget.animate) {
@@ -84,9 +75,7 @@ class _BukiMascotState extends State<BukiMascot> with TickerProviderStateMixin {
           child: SizedBox(
             width: widget.size,
             height: widget.size,
-            child: CustomPaint(
-              painter: _BukiPainter(blinkScaleY: blinkScaleY),
-            ),
+            child: CustomPaint(painter: _BukiPainter(blinkScaleY: blinkScaleY)),
           ),
         );
       },
@@ -109,7 +98,6 @@ class _BukiPainter extends CustomPainter {
     const pastelBlue = AppColors.pastelBlue;
     const buttermilk = AppColors.buttermilk;
 
-    // ── A. PITA PEMBATAS BUKU ──
     final rx = w * 0.22;
     final ry = h * 0.04;
     final rw = w * 0.14;
@@ -137,7 +125,6 @@ class _BukiPainter extends CustomPainter {
         ..strokeCap = StrokeCap.round,
     );
 
-    // ── B. TUBUH BUKU ──
     final bodyLeft = w * 0.12;
     final bodyTop = h * 0.15;
     final bodyWidth = w * 0.76;
@@ -155,7 +142,6 @@ class _BukiPainter extends CustomPainter {
         ..style = PaintingStyle.fill,
     );
 
-    // ── C. PERUT / LEMBARAN BUKU DALAM ──
     final bellyLeft = w * 0.22;
     final bellyTop = h * 0.52;
     final bellyWidth = w * 0.56;
@@ -215,7 +201,6 @@ class _BukiPainter extends CustomPainter {
         ..strokeCap = StrokeCap.round,
     );
 
-    // ── D. PIPI MERONA ──
     final blushRadiusX = w * 0.065;
     final blushRadiusY = h * 0.035;
     final blushY = h * 0.44;
@@ -242,7 +227,6 @@ class _BukiPainter extends CustomPainter {
       blushPaint,
     );
 
-    // ── E. MATA KARTUN ──
     final eyeCenterY = h * 0.38;
     final eyeRadius = w * 0.11;
 
@@ -303,7 +287,6 @@ class _BukiPainter extends CustomPainter {
     drawPetalEye(w * 0.38);
     drawPetalEye(w * 0.62);
 
-    // ── F. SENYUMAN ──
     final mouthY = h * 0.47;
     final mouthWidth = w * 0.12;
     final mouthPath = Path()

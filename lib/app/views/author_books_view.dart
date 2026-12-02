@@ -6,7 +6,6 @@ import '../routes/app_routes.dart';
 import '../theme/app_colors.dart';
 import '../widgets/book_widgets.dart';
 
-/// Halaman yang nampilin semua buku dari penulis tertentu (MVC + GetX).
 class AuthorBooksView extends GetView<BookController> {
   const AuthorBooksView({super.key});
 
@@ -19,7 +18,6 @@ class AuthorBooksView extends GetView<BookController> {
       body: SafeArea(
         child: Column(
           children: [
-            // Header
             Padding(
               padding: const EdgeInsets.only(
                 left: 12,
@@ -64,14 +62,13 @@ class AuthorBooksView extends GetView<BookController> {
               ),
             ),
 
-            // Grid Content
             Expanded(
               child: Obx(() {
                 final authorBooks = controller.books
                     .where(
-                      (b) => b.author
-                          .toLowerCase()
-                          .contains(authorName.toLowerCase()),
+                      (b) => b.author.toLowerCase().contains(
+                        authorName.toLowerCase(),
+                      ),
                     )
                     .toList();
 

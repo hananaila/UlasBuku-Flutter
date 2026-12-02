@@ -5,14 +5,8 @@ import 'package:get/get.dart';
 import '../routes/app_routes.dart';
 import '../theme/app_colors.dart';
 
-enum MotionStage {
-  initialFace,
-  risingPeek,
-  finalComplete,
-}
+enum MotionStage { initialFace, risingPeek, finalComplete }
 
-/// Layar splash sekaligus halaman welcome dengan animasi 3 fase yang mulus.
-/// Semua elemen (background, judul, maskot, tombol) hidup dalam satu kanvas.
 class SplashView extends StatefulWidget {
   const SplashView({super.key});
 
@@ -102,7 +96,6 @@ class _SplashViewState extends State<SplashView> {
           },
           child: Stack(
             children: [
-              // ── A. WAJAH MASKOT AWAL ──
               Positioned.fill(
                 child: IgnorePointer(
                   ignoring: faceOpacity < 0.01,
@@ -128,7 +121,6 @@ class _SplashViewState extends State<SplashView> {
                 ),
               ),
 
-              // ── B. JUDUL 'UlasBuku' & TAGLINE ──
               Positioned.fill(
                 child: SafeArea(
                   bottom: false,
@@ -194,7 +186,6 @@ class _SplashViewState extends State<SplashView> {
                 ),
               ),
 
-              // ── C. MASKOT BUKU FULL ──
               Positioned.fill(
                 child: IgnorePointer(
                   ignoring: mascotOpacity < 0.01,
@@ -228,7 +219,6 @@ class _SplashViewState extends State<SplashView> {
                 ),
               ),
 
-              // ── D. TOMBOL AKSI ──
               Positioned.fill(
                 child: IgnorePointer(
                   ignoring: !isFinal,
@@ -260,7 +250,6 @@ class _SplashViewState extends State<SplashView> {
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                // Button 1: Daftar Akun Baru
                                 SizedBox(
                                   width: double.infinity,
                                   height: 54,
@@ -290,7 +279,7 @@ class _SplashViewState extends State<SplashView> {
                                   ),
                                 ),
                                 const SizedBox(height: 12),
-                                // Button 2: Masuk ke Akun
+
                                 SizedBox(
                                   width: double.infinity,
                                   height: 54,

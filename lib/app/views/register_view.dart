@@ -7,10 +7,6 @@ import '../routes/app_routes.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 
-// ─────────────────────────────────────────────────────────────────────────────
-// REGISTER VIEW (MVC + GetX)
-// Field: Nama, Username, Email, Password, Konfirmasi Password
-// ─────────────────────────────────────────────────────────────────────────────
 class RegisterView extends GetView<AuthController> {
   const RegisterView({super.key});
 
@@ -28,7 +24,6 @@ class RegisterView extends GetView<AuthController> {
               children: [
                 const SizedBox(height: 36),
 
-                // Header
                 Stack(
                   alignment: Alignment.center,
                   children: [
@@ -78,7 +73,6 @@ class RegisterView extends GetView<AuthController> {
 
                 const SizedBox(height: 28),
 
-                // ── NAMA LENGKAP ──
                 const Text(
                   'Nama Lengkap *',
                   style: TextStyle(
@@ -106,7 +100,6 @@ class RegisterView extends GetView<AuthController> {
 
                 const SizedBox(height: 12),
 
-                // ── USERNAME ──
                 const Text(
                   'Username *',
                   style: TextStyle(
@@ -134,7 +127,6 @@ class RegisterView extends GetView<AuthController> {
 
                 const SizedBox(height: 12),
 
-                // ── EMAIL ──
                 const Text(
                   'Alamat Email *',
                   style: TextStyle(
@@ -162,7 +154,6 @@ class RegisterView extends GetView<AuthController> {
 
                 const SizedBox(height: 12),
 
-                // ── PASSWORD ──
                 const Text(
                   'Kata Sandi *',
                   style: TextStyle(
@@ -201,7 +192,6 @@ class RegisterView extends GetView<AuthController> {
 
                 const SizedBox(height: 12),
 
-                // ── KONFIRMASI PASSWORD ──
                 const Text(
                   'Konfirmasi Kata Sandi *',
                   style: TextStyle(
@@ -238,7 +228,6 @@ class RegisterView extends GetView<AuthController> {
                   ),
                 ),
 
-                // ── ERROR BANNER ──
                 Obx(() {
                   final error = controller.authError.value;
                   if (error == null) return const SizedBox.shrink();
@@ -280,7 +269,6 @@ class RegisterView extends GetView<AuthController> {
 
                 const SizedBox(height: 24),
 
-                // ── TOMBOL DAFTAR ──
                 SizedBox(
                   width: double.infinity,
                   height: 52,

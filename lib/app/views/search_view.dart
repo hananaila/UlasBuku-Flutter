@@ -8,7 +8,6 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/book_widgets.dart';
 
-/// Halaman pencarian buku (MVC + GetX).
 class SearchView extends GetView<BookController> {
   const SearchView({super.key});
 
@@ -38,7 +37,6 @@ class SearchView extends GetView<BookController> {
       ),
       body: Column(
         children: [
-          // ── Search bar ──
           Container(
             color: AppColors.pureWhite,
             padding: const EdgeInsets.only(left: 16, right: 16, bottom: 10),
@@ -83,17 +81,15 @@ class SearchView extends GetView<BookController> {
             color: AppColors.borderSubtle,
           ),
 
-          // ── Konten ──
           Expanded(
             child: Obx(() {
               final searchQuery = controller.searchQuery.value;
               final isIdle = searchQuery.trim().isEmpty;
 
               if (isIdle) {
-                final recommendedBooks = List<Book>.from(controller.books)
-                  ..sort(
-                    (a, b) => b.reviews.length.compareTo(a.reviews.length),
-                  );
+                final recommendedBooks = List<Book>.from(
+                  controller.books,
+                )..sort((a, b) => b.reviews.length.compareTo(a.reviews.length));
                 final topRecommended = recommendedBooks.take(20).toList();
 
                 return ListView.builder(

@@ -7,9 +7,6 @@ import '../models/book_models.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 
-// ─────────────────────────────────────────────────────────────────────────────
-// ADD REVIEW VIEW (MVC + GetX)
-// ─────────────────────────────────────────────────────────────────────────────
 class AddReviewView extends GetView<AddReviewController> {
   const AddReviewView({super.key});
 
@@ -40,7 +37,8 @@ class AddReviewView extends GetView<AddReviewController> {
       body: Obx(() {
         final allBooks = bookController.books;
         final fixedBookId = controller.initialBookId;
-        final effectiveBookId = controller.selectedBookId.value ??
+        final effectiveBookId =
+            controller.selectedBookId.value ??
             (allBooks.isNotEmpty ? allBooks.first.id : null);
 
         Book? targetBook;
@@ -62,7 +60,6 @@ class AddReviewView extends GetView<AddReviewController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // ── Info Buku ──
                 if (fixedBookId != null && targetBook != null)
                   Container(
                     width: double.infinity,
@@ -138,7 +135,6 @@ class AddReviewView extends GetView<AddReviewController> {
 
                 const SizedBox(height: 24),
 
-                // ── Rating Bintang 1-5 ──
                 const Text(
                   'Berikan Rating',
                   style: TextStyle(
@@ -186,7 +182,6 @@ class AddReviewView extends GetView<AddReviewController> {
 
                 const SizedBox(height: 24),
 
-                // ── Teks Ulasan ──
                 const Text(
                   'Tulis Ulasanmu *',
                   style: TextStyle(
@@ -214,7 +209,6 @@ class AddReviewView extends GetView<AddReviewController> {
 
                 const SizedBox(height: 16),
 
-                // ── Tombol Submit ──
                 SizedBox(
                   width: double.infinity,
                   height: 54,
