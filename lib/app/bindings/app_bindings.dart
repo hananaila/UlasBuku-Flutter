@@ -5,8 +5,7 @@ import '../controllers/auth_controller.dart';
 import '../controllers/book_controller.dart';
 import '../services/book_service.dart';
 
-/// Binding utama aplikasi yang mendaftarkan Service dan Controller global
-/// agar tersedia di seluruh halaman.
+// Mendaftarkan service dan controller utama supaya bisa dipakai di semua halaman
 class InitialBinding extends Bindings {
   @override
   void dependencies() {
@@ -15,7 +14,7 @@ class InitialBinding extends Bindings {
   }
 }
 
-/// Binding khusus untuk alur Login & Register.
+// Binding untuk halaman login dan register
 class AuthBinding extends Bindings {
   @override
   void dependencies() {
@@ -23,7 +22,7 @@ class AuthBinding extends Bindings {
   }
 }
 
-/// Binding khusus untuk halaman Tambah Ulasan.
+// Binding untuk halaman tambah ulasan
 class AddReviewBinding extends Bindings {
   @override
   void dependencies() {

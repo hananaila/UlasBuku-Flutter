@@ -1,4 +1,4 @@
-// Data class sederhana buat nyimpen info kategori buku (misal: Fantasi, Misteri, dll)
+// Untuk menyimpan data kategori buku
 class Category {
   final int id;
   final String name;
@@ -16,8 +16,7 @@ class Category {
   }
 }
 
-// Satu balasan (reply) dari user ke sebuah review
-// reviewId digunain buat nyambungin reply ini ke review mana
+// Untuk menyimpan data balasan pada sebuah ulasan
 class Reply {
   final int id;
   final int reviewId;
@@ -60,9 +59,7 @@ class Reply {
   }
 }
 
-// Data class buat nyimpen satu ulasan buku dari user
-// agreeCount dan isAgreedByUser bisa berubah real-time pas user klik agree
-// agreedUserIds nyimpen list ID user yang udah kasih agree, disimpen sebagai JSON di database
+// Untuk menyimpan data ulasan buku dari pengguna
 class Review {
   final int id;
   final int bookId;
@@ -142,8 +139,7 @@ class Review {
   }
 }
 
-// Data class utama buat representasi satu buku di aplikasi
-// publisher dan releaseYear nullable karena data dari JSON kadang bisa kosong
+// Untuk menyimpan informasi utama sebuah buku beserta daftar ulasannya
 class Book {
   final int id;
   final int categoryId;
@@ -169,29 +165,26 @@ class Book {
     List<Review>? reviews,
   }) : reviews = reviews ?? <Review>[];
 
-  // Hitung rata-rata rating dari semua review, kalau belum ada review return 0.0
+  // Menghitung rata-rata rating dari semua ulasan buku ini
   double get rating {
     if (reviews.isEmpty) return 0.0;
     final sum = reviews.fold<double>(0.0, (acc, r) => acc + r.userRating);
     return sum / reviews.length;
   }
 
-  // Jumlah total review yang ada di buku ini
   int get totalReviews => reviews.length;
 
-  // Fallback ke publisher default kalau datanya null atau kosong
   String get displayPublisher {
     final p = publisher;
     return (p == null || p.trim().isEmpty) ? 'Gramedia Pustaka Utama' : p;
   }
 
-  // Fallback ke tahun default kalau data tahun rilis null atau kosong
   String get displayReleaseYear {
     final y = releaseYear;
     return (y == null || y.trim().isEmpty) ? '2023' : y;
   }
 
-  // Kalau coverImg kosong, generate URL cover dari Open Library pake ISBN sebagai fallback
+  // Mengambil gambar cover dari Open Library kalau URL cover kosong
   String get displayCoverImg {
     return coverImg.trim().isEmpty
         ? 'https://covers.openlibrary.org/b/isbn/$isbn-M.jpg'
@@ -244,8 +237,7 @@ class Book {
   }
 }
 
-// Data class buat nyimpen info profil user yang login
-// bookmarkedBookIds nyimpen list ID buku yang di-bookmark, disimpen sebagai JSON di database
+// Untuk menyimpan data akun dan daftar buku yang disimpan pengguna
 class User {
   final int id;
   final String name;
@@ -295,13 +287,11 @@ class User {
   }
 }
 
-// Sealed class buat nampung histori aktivitas user: bisa berupa review atau balasan
-// Dipake di halaman Histori buat nampilin semua riwayat aktivitas user dalam satu list
+// Untuk menampung riwayat aktivitas pengguna (ulasan atau balasan)
 sealed class UserHistoryItem {
   Book get book;
 }
 
-// User nulis review ke sebuah buku
 class ReviewHistoryItem extends UserHistoryItem {
   @override
   final Book book;
@@ -313,7 +303,6 @@ class ReviewHistoryItem extends UserHistoryItem {
   });
 }
 
-// User nulis balasan ke review orang lain di sebuah buku
 class ReplyHistoryItem extends UserHistoryItem {
   @override
   final Book book;

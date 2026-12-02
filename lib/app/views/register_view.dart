@@ -7,10 +7,7 @@ import '../routes/app_routes.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 
-// ─────────────────────────────────────────────────────────────────────────────
-// REGISTER VIEW (MVC + GetX)
-// Field: Nama, Username, Email, Password, Konfirmasi Password
-// ─────────────────────────────────────────────────────────────────────────────
+// Halaman pendaftaran akun baru
 class RegisterView extends GetView<AuthController> {
   const RegisterView({super.key});
 
@@ -78,7 +75,7 @@ class RegisterView extends GetView<AuthController> {
 
                 const SizedBox(height: 28),
 
-                // ── NAMA LENGKAP ──
+                // Input nama lengkap
                 const Text(
                   'Nama Lengkap *',
                   style: TextStyle(
@@ -106,7 +103,7 @@ class RegisterView extends GetView<AuthController> {
 
                 const SizedBox(height: 12),
 
-                // ── USERNAME ──
+                // Input username
                 const Text(
                   'Username *',
                   style: TextStyle(
@@ -134,7 +131,7 @@ class RegisterView extends GetView<AuthController> {
 
                 const SizedBox(height: 12),
 
-                // ── EMAIL ──
+                // Input email
                 const Text(
                   'Alamat Email *',
                   style: TextStyle(
@@ -162,7 +159,7 @@ class RegisterView extends GetView<AuthController> {
 
                 const SizedBox(height: 12),
 
-                // ── PASSWORD ──
+                // Input kata sandi
                 const Text(
                   'Kata Sandi *',
                   style: TextStyle(
@@ -201,7 +198,7 @@ class RegisterView extends GetView<AuthController> {
 
                 const SizedBox(height: 12),
 
-                // ── KONFIRMASI PASSWORD ──
+                // Konfirmasi kata sandi
                 const Text(
                   'Konfirmasi Kata Sandi *',
                   style: TextStyle(
@@ -238,7 +235,7 @@ class RegisterView extends GetView<AuthController> {
                   ),
                 ),
 
-                // ── ERROR BANNER ──
+                // Menampilkan pesan kesalahan jika pendaftaran gagal
                 Obx(() {
                   final error = controller.authError.value;
                   if (error == null) return const SizedBox.shrink();
@@ -280,7 +277,7 @@ class RegisterView extends GetView<AuthController> {
 
                 const SizedBox(height: 24),
 
-                // ── TOMBOL DAFTAR ──
+                // Tombol untuk mengirim data pendaftaran
                 SizedBox(
                   width: double.infinity,
                   height: 52,

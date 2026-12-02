@@ -4,9 +4,7 @@ import 'package:get/get.dart';
 import '../models/book_models.dart';
 import '../services/book_service.dart';
 
-// ─────────────────────────────────────────────────────────────────────────────
-// NAVIGASI TAB UTAMA — Beranda | Cari | Profil
-// ─────────────────────────────────────────────────────────────────────────────
+// Pilihan tab utama pada navigasi bawah
 enum MainTab {
   katalog('Beranda', Icons.auto_stories),
   search('Cari', Icons.search),
@@ -17,16 +15,15 @@ enum MainTab {
   const MainTab(this.label, this.icon);
 }
 
-/// Helper navigasi kembali yang aman untuk GetX 4.x agar tidak salah
-/// menutup snackbar yang sedang aktif (menggunakan Navigator pop langsung).
+// Untuk kembali ke halaman sebelumnya tanpa ikut menutup snackbar
 void tutup<T>([T? result]) {
   Get.key.currentState?.pop<T>(result);
 }
 
+// Controller utama untuk mengatur data buku, pencarian, ulasan, dan akun
 class BookController extends GetxController {
   final BookService _service = Get.find<BookService>();
 
-  // State reaktif (.obs)
   final RxList<Category> categories = <Category>[].obs;
   final RxList<Book> books = <Book>[].obs;
   final RxBool isLoading = true.obs;
@@ -58,7 +55,7 @@ class BookController extends GetxController {
     super.onClose();
   }
 
-  // --- COMPUTED GETTERS ---
+  // Data turunan yang otomatis terfilter untuk tampilan beranda dan pencarian
 
   List<Book> get filteredBooks {
     final q = searchQuery.value.toLowerCase();
@@ -98,7 +95,7 @@ class BookController extends GetxController {
     return _service.getBookById(id);
   }
 
-  // --- LOAD DATA ---
+  // Mengambil data kategori dan buku saat aplikasi pertama kali dibuka
 
   Future<void> loadBooks() async {
     isLoading.value = true;
@@ -115,7 +112,7 @@ class BookController extends GetxController {
     }
   }
 
-  // --- TAB NAVIGASI ---
+  // Untuk pindah tab di bottom navigation bar
 
   void changeTab(int index) {
     if (activeTabIndex.value == MainTab.search.index &&
@@ -125,7 +122,7 @@ class BookController extends GetxController {
     activeTabIndex.value = index;
   }
 
-  // --- AUTENTIKASI ---
+  // Fungsi untuk proses login, daftar, keluar, dan ubah profil
 
   bool login(String identifier, String pass) {
     authError.value = null;
@@ -218,7 +215,7 @@ class BookController extends GetxController {
     }
   }
 
-  // --- BOOKMARK & FAVORIT ---
+  // Untuk menyimpan atau menghapus bookmark buku
 
   Future<bool> toggleBookmark(int bookId) async {
     final result = await _service.toggleBookmark(bookId);
@@ -229,7 +226,7 @@ class BookController extends GetxController {
 
   bool isBookmarked(int bookId) => _service.isBookmarked(bookId);
 
-  // --- PENCARIAN & KATEGORI ---
+  // Untuk mengatur kata kunci pencarian dan filter kategori buku
 
   void onSearchQueryChange(String query) {
     searchQuery.value = query;
@@ -257,7 +254,7 @@ class BookController extends GetxController {
     selectedBook.value = null;
   }
 
-  // --- INTERAKSI ULASAN ---
+  // Untuk menambah ulasan, menyukai ulasan, dan membalas ulasan
 
   Future<void> toggleAgree(int reviewId) async {
     final success = await _service.toggleAgree(reviewId);

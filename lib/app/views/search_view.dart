@@ -8,7 +8,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/book_widgets.dart';
 
-/// Halaman pencarian buku (MVC + GetX).
+// Halaman pencarian untuk mencari buku berdasarkan judul atau penulis
 class SearchView extends GetView<BookController> {
   const SearchView({super.key});
 
@@ -38,7 +38,7 @@ class SearchView extends GetView<BookController> {
       ),
       body: Column(
         children: [
-          // ── Search bar ──
+          // Kolom pencarian
           Container(
             color: AppColors.pureWhite,
             padding: const EdgeInsets.only(left: 16, right: 16, bottom: 10),
@@ -83,7 +83,7 @@ class SearchView extends GetView<BookController> {
             color: AppColors.borderSubtle,
           ),
 
-          // ── Konten ──
+          // Hasil pencarian
           Expanded(
             child: Obx(() {
               final searchQuery = controller.searchQuery.value;

@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 
-/// Maskot Resmi UlasBuku: "Buki"
-/// Dilengkapi animasi idle bernapas halus dan kedipan mata natural.
+// Untuk menampilkan maskot Buki dengan animasi mengambang dan kedipan mata
 class BukiMascot extends StatefulWidget {
   final double size;
   final bool animate;
@@ -109,7 +108,7 @@ class _BukiPainter extends CustomPainter {
     const pastelBlue = AppColors.pastelBlue;
     const buttermilk = AppColors.buttermilk;
 
-    // ── A. PITA PEMBATAS BUKU ──
+    // Pita pembatas buku
     final rx = w * 0.22;
     final ry = h * 0.04;
     final rw = w * 0.14;
@@ -137,7 +136,7 @@ class _BukiPainter extends CustomPainter {
         ..strokeCap = StrokeCap.round,
     );
 
-    // ── B. TUBUH BUKU ──
+    // Badan buku
     final bodyLeft = w * 0.12;
     final bodyTop = h * 0.15;
     final bodyWidth = w * 0.76;
@@ -155,7 +154,7 @@ class _BukiPainter extends CustomPainter {
         ..style = PaintingStyle.fill,
     );
 
-    // ── C. PERUT / LEMBARAN BUKU DALAM ──
+    // Halaman bagian dalam
     final bellyLeft = w * 0.22;
     final bellyTop = h * 0.52;
     final bellyWidth = w * 0.56;
@@ -215,7 +214,7 @@ class _BukiPainter extends CustomPainter {
         ..strokeCap = StrokeCap.round,
     );
 
-    // ── D. PIPI MERONA ──
+    // Pipi
     final blushRadiusX = w * 0.065;
     final blushRadiusY = h * 0.035;
     final blushY = h * 0.44;
@@ -242,7 +241,7 @@ class _BukiPainter extends CustomPainter {
       blushPaint,
     );
 
-    // ── E. MATA KARTUN ──
+    // Mata
     final eyeCenterY = h * 0.38;
     final eyeRadius = w * 0.11;
 
@@ -303,7 +302,7 @@ class _BukiPainter extends CustomPainter {
     drawPetalEye(w * 0.38);
     drawPetalEye(w * 0.62);
 
-    // ── F. SENYUMAN ──
+    // Senyum
     final mouthY = h * 0.47;
     final mouthWidth = w * 0.12;
     final mouthPath = Path()

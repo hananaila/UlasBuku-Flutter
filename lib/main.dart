@@ -8,6 +8,7 @@ import 'app/routes/app_routes.dart';
 import 'app/theme/app_colors.dart';
 import 'app/theme/app_theme.dart';
 
+// Titik awal aplikasi dijalankan
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setSystemUIOverlayStyle(
@@ -20,6 +21,7 @@ void main() {
   runApp(const UlasBukuApp());
 }
 
+// Widget utama aplikasi yang mengatur tema dan routing GetX
 class UlasBukuApp extends StatelessWidget {
   const UlasBukuApp({super.key});
 

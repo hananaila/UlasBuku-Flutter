@@ -7,9 +7,7 @@ import '../routes/app_routes.dart';
 import '../theme/app_colors.dart';
 import '../widgets/book_widgets.dart';
 
-// ─────────────────────────────────────────────────────────────────────────────
-// BOOK DETAIL VIEW (MVC + GetX)
-// ─────────────────────────────────────────────────────────────────────────────
+// Halaman detail buku untuk menampilkan informasi lengkap, sinopsis, dan ulasan
 class BookDetailView extends GetView<BookController> {
   const BookDetailView({super.key});
 
@@ -74,7 +72,7 @@ class BookDetailView extends GetView<BookController> {
         body: ListView(
           padding: const EdgeInsets.only(bottom: 32),
           children: [
-            // 1. HEADER KARTU
+            // Header informasi buku
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
               child: Container(
@@ -307,7 +305,7 @@ class BookDetailView extends GetView<BookController> {
               ),
             ),
 
-            // 2. SINOPSIS
+            // Sinopsis buku
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
               child: Column(
@@ -335,7 +333,7 @@ class BookDetailView extends GetView<BookController> {
               ),
             ),
 
-            // 3. HEADER DAFTAR ULASAN
+            // Header daftar ulasan
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
               child: Row(
@@ -379,7 +377,7 @@ class BookDetailView extends GetView<BookController> {
               ),
             ),
 
-            // 4. DAFTAR ULASAN
+            // Daftar ulasan
             if (activeBook.reviews.isEmpty)
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 24, vertical: 20),

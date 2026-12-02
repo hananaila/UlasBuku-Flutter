@@ -4,10 +4,7 @@ import '../models/book_models.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 
-// ─────────────────────────────────────────────────────────────────────────────
-// SHARED BOOK & REVIEW WIDGETS (MVC Widgets Layer)
-// Seluruh desain, spacing, radius, dan shadow identik 100% dengan desain awal.
-// ─────────────────────────────────────────────────────────────────────────────
+// Kumpulan widget yang dipakai ulang untuk menampilkan buku dan ulasan
 
 String getCuratedCategoryTitle(String categoryName) {
   switch (categoryName) {
@@ -113,7 +110,7 @@ class CategoryChipPill extends StatelessWidget {
   }
 }
 
-/// Kartu buku vertikal — Apple Books style dengan efek tumpukan halaman
+// Kartu buku vertikal untuk ditampilkan di halaman beranda dan daftar buku
 class BookCardVertical extends StatelessWidget {
   final Book book;
   final VoidCallback onClick;
@@ -370,7 +367,7 @@ class AuthorAvatarCard extends StatelessWidget {
   }
 }
 
-/// Baris buku horizontal untuk halaman Pencarian (cover kiri, detail kanan)
+// Tampilan daftar buku memanjang untuk halaman pencarian
 class BookListRow extends StatelessWidget {
   final Book book;
   final VoidCallback onClick;
@@ -523,7 +520,7 @@ class BookListRow extends StatelessWidget {
   }
 }
 
-/// Kartu ulasan + thread balasan inline
+// Kartu ulasan buku beserta daftar balasan dan tombol suka
 class ReviewThreadCard extends StatefulWidget {
   final Review review;
   final VoidCallback onLikeClick;
@@ -854,7 +851,7 @@ class _ReviewThreadCardState extends State<ReviewThreadCard> {
   }
 }
 
-/// Kartu ulasan milik user pada Profil & Histori Ulasan
+// Untuk menampilkan kartu ulasan milik pengguna di halaman profil dan histori
 class ProfileReviewCard extends StatelessWidget {
   final Book book;
   final Review review;
@@ -949,7 +946,7 @@ class ProfileReviewCard extends StatelessWidget {
   }
 }
 
-/// Kartu balasan milik user pada Profil & Histori Ulasan
+// Untuk menampilkan kartu balasan milik pengguna di halaman profil dan histori
 class ProfileReplyCard extends StatelessWidget {
   final Book book;
   final Review review;

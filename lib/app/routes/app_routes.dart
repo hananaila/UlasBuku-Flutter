@@ -1,3 +1,4 @@
+// Daftar nama route halaman yang dipakai di aplikasi
 abstract class AppRoutes {
   static const String splash = '/';
   static const String login = '/login';

@@ -3,17 +3,16 @@ import 'package:get/get.dart';
 import '../models/book_models.dart';
 import 'app_database_helper.dart';
 
-// Service ini jadi penghubung antara Controller dan database SQLite
-// Semua operasi data (buku, user, review, bookmark) lewat sini
+// Service untuk menghubungkan controller dengan database SQLite
 class BookService extends GetxService {
   final AppDatabaseHelper _dbHelper = AppDatabaseHelper();
 
-  // Cache lokal biar nggak perlu query database terus-terusan
+  // Penyimpanan sementara di memori supaya tidak perlu terus query ke database
   final List<Category> _categories = <Category>[];
   final List<Book> _books = <Book>[];
   bool _isInitialized = false;
 
-  // Cache untuk data user yang sedang login
+  // Data pengguna yang sedang login saat ini
   final List<User> _users = <User>[];
   User? _currentUser;
 
@@ -67,7 +66,7 @@ class BookService extends GetxService {
 
   User? getCurrentUser() => _currentUser;
 
-  /// Login menggunakan email ATAU username (tanpa '@'), tidak case-sensitive.
+  // Mengecek kecocokan akun saat login menggunakan email atau username
   User? login(String identifier, String pass) {
     final trimmed = identifier.trim();
     final trimmedNoAt =
@@ -87,8 +86,7 @@ class BookService extends GetxService {
     return null;
   }
 
-  /// Register dengan username eksplisit.
-  /// Mengembalikan null jika email atau username sudah terdaftar.
+  // Mendaftarkan akun baru, mengembalikan null jika email atau username sudah dipakai
   Future<User?> register({
     required String name,
     required String username,
@@ -136,6 +134,7 @@ class BookService extends GetxService {
     _currentUser = null;
   }
 
+  // Memperbarui profil akun beserta nama pengulas di riwayat ulasan jika nama berubah
   Future<bool> updateProfile({
     required String name,
     required String username,
@@ -189,6 +188,7 @@ class BookService extends GetxService {
   bool setReadingStatus(int bookId, String status) => true;
   String getReadingStatus(int bookId) => 'NONE';
 
+  // Menambah atau menghapus buku dari daftar simpan akun yang sedang login
   Future<bool> toggleBookmark(int bookId) async {
     final user = _currentUser;
     if (user == null) return false;
@@ -218,6 +218,7 @@ class BookService extends GetxService {
     return _currentUser?.bookmarkedBookIds.contains(bookId) ?? false;
   }
 
+  // Mengambil daftar riwayat ulasan dan balasan milik pengguna tertentu
   List<UserHistoryItem> getUserHistory(String userName) {
     final results = <UserHistoryItem>[];
     for (final book in getBooks()) {
@@ -257,6 +258,7 @@ class BookService extends GetxService {
     return results.reversed.toList();
   }
 
+  // Menambah atau membatalkan suka pada sebuah ulasan
   Future<bool> toggleAgree(int reviewId) async {
     final user = _currentUser;
     if (user == null) return false;
@@ -294,6 +296,7 @@ class BookService extends GetxService {
     return false;
   }
 
+  // Menyimpan balasan baru pada sebuah ulasan ke database
   Future<Reply?> addReply({
     required int reviewId,
     required String replyText,
@@ -322,6 +325,7 @@ class BookService extends GetxService {
     return null;
   }
 
+  // Menyimpan ulasan buku baru ke daftar dan database
   Future<Review?> addReview({
     required int bookId,
     required String reviewerName,

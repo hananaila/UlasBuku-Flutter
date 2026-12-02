@@ -10,6 +10,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/book_widgets.dart';
 
+// Halaman profil untuk menampilkan data akun, riwayat ulasan, dan buku yang disimpan
 class ProfileView extends GetView<BookController> {
   const ProfileView({super.key});
 
@@ -138,7 +139,7 @@ class ProfileView extends GetView<BookController> {
           children: [
             const SizedBox(height: 12),
 
-            // ── 2. PROFILE CARD ──
+            // Kartu profil pengguna
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
               padding: const EdgeInsets.all(20),
@@ -278,7 +279,7 @@ class ProfileView extends GetView<BookController> {
 
             const SizedBox(height: 20),
 
-            // ── 3. HISTORI ULASAN SAYA TITLE ──
+            // Judul histori ulasan
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
               child: Row(
@@ -307,7 +308,7 @@ class ProfileView extends GetView<BookController> {
               ),
             ),
 
-            // ── 4. HISTORI LIST ──
+            // Daftar histori ulasan
             if (userHistory.isEmpty)
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 24, vertical: 16),
@@ -360,7 +361,7 @@ class ProfileView extends GetView<BookController> {
 
             const SizedBox(height: 20),
 
-            // ── 5. BUKU DISIMPAN SECTION ──
+            // Daftar buku yang disimpan
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
               child: Row(

@@ -5,20 +5,20 @@ import '../routes/app_routes.dart';
 import '../theme/app_colors.dart';
 import 'book_controller.dart';
 
+// Controller untuk mengatur form login dan registrasi akun
 class AuthController extends GetxController {
   final BookController _bookController = Get.find<BookController>();
 
-  // Form keys untuk validasi Form sesuai standar MVC GetX
   final GlobalKey<FormState> loginFormKey = GlobalKey<FormState>();
   final GlobalKey<FormState> registerFormKey = GlobalKey<FormState>();
 
-  // Controller Login
+  // Controller input untuk halaman login
   final TextEditingController loginIdentifierController =
       TextEditingController();
   final TextEditingController loginPasswordController = TextEditingController();
   final RxBool loginPasswordVisible = false.obs;
 
-  // Controller Register
+  // Controller input untuk halaman daftar akun
   final TextEditingController regNameController = TextEditingController();
   final TextEditingController regUsernameController = TextEditingController();
   final TextEditingController regEmailController = TextEditingController();
@@ -56,7 +56,7 @@ class AuthController extends GetxController {
     regConfirmPasswordVisible.value = !regConfirmPasswordVisible.value;
   }
 
-  // --- VALIDATOR ---
+  // Bagian validasi setiap input form
 
   String? validateIdentifier(String? value) {
     if (value == null || value.trim().isEmpty) {
@@ -106,7 +106,7 @@ class AuthController extends GetxController {
     return null;
   }
 
-  // --- AKSI ---
+  // Proses tombol masuk dan daftar akun
 
   void submitLogin() {
     if (!(loginFormKey.currentState?.validate() ?? false)) return;

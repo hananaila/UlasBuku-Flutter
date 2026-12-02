@@ -13,6 +13,7 @@ import '../views/saved_books_view.dart';
 import '../views/splash_view.dart';
 import 'app_routes.dart';
 
+// Menghubungkan setiap route dengan halaman dan binding-nya
 class AppPages {
   static final List<GetPage<dynamic>> pages = <GetPage<dynamic>>[
     GetPage<dynamic>(

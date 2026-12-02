@@ -7,7 +7,7 @@ import '../routes/app_routes.dart';
 import '../theme/app_colors.dart';
 import '../widgets/book_widgets.dart';
 
-/// Halaman yang nampilin seluruh histori aktivitas user (MVC + GetX).
+// Halaman untuk menampilkan semua riwayat ulasan dan balasan pengguna
 class ReviewHistoryView extends GetView<BookController> {
   const ReviewHistoryView({super.key});
 

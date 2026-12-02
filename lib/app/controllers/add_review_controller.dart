@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../theme/app_colors.dart';
 import 'book_controller.dart';
 
+// Controller untuk mengatur form tambah ulasan buku
 class AddReviewController extends GetxController {
   final BookController _bookController = Get.find<BookController>();
 
@@ -46,6 +47,7 @@ class AddReviewController extends GetxController {
     selectedBookId.value = bookId;
   }
 
+  // Untuk mengirim ulasan baru setelah form tervalidasi
   Future<void> submitReview() async {
     if (!(formKey.currentState?.validate() ?? false)) return;
 

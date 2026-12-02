@@ -7,10 +7,7 @@ import '../routes/app_routes.dart';
 import '../theme/app_colors.dart';
 import '../widgets/book_widgets.dart';
 
-// ─────────────────────────────────────────────────────────────────────────────
-// HOME / BERANDA VIEW (MVC + GetX)
-// Urutan: Greeting → Kategori → Buku Paling Banyak Diulas → Penulis → Genre Spesifik
-// ─────────────────────────────────────────────────────────────────────────────
+// Halaman beranda untuk menampilkan kategori, buku populer, dan daftar penulis
 class BookListView extends GetView<BookController> {
   const BookListView({super.key});
 
@@ -99,7 +96,7 @@ class BookListView extends GetView<BookController> {
         return ListView(
           padding: const EdgeInsets.only(bottom: 32),
           children: [
-            // 1. GREETING HEADER
+            // Greeting header
             Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: 24,
@@ -130,7 +127,7 @@ class BookListView extends GetView<BookController> {
               ),
             ),
 
-            // 2. PILIHAN KATEGORI
+            // Pilihan kategori
             SizedBox(
               height: 48,
               child: ListView.separated(
@@ -164,7 +161,7 @@ class BookListView extends GetView<BookController> {
             const SizedBox(height: 10),
 
             if (selectedCategoryId == null) ...[
-              // 3. SECTION: BUKU PALING BANYAK DIULAS
+              // Buku paling banyak diulas
               const HomeSectionHeader(
                 title: 'Buku Paling Banyak Diulas',
               ),
@@ -186,7 +183,7 @@ class BookListView extends GetView<BookController> {
               ),
               const SizedBox(height: 14),
 
-              // 4. SECTION: PENULIS POPULER
+              // Penulis populer
               const HomeSectionHeader(title: 'Penulis Populer'),
               SizedBox(
                 height: 120,
@@ -210,7 +207,7 @@ class BookListView extends GetView<BookController> {
               const SizedBox(height: 14),
             ],
 
-            // 5. SECTION: KATEGORI REKOMENDASI
+            // Buku berdasarkan kategori pilihan
             for (final cat in categoriesToDisplay) ...[
               Builder(
                 builder: (context) {

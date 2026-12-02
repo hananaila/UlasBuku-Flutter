@@ -11,8 +11,7 @@ enum MotionStage {
   finalComplete,
 }
 
-/// Layar splash sekaligus halaman welcome dengan animasi 3 fase yang mulus.
-/// Semua elemen (background, judul, maskot, tombol) hidup dalam satu kanvas.
+// Halaman pembuka aplikasi dengan animasi sebelum masuk ke menu login atau daftar
 class SplashView extends StatefulWidget {
   const SplashView({super.key});
 
@@ -102,7 +101,7 @@ class _SplashViewState extends State<SplashView> {
           },
           child: Stack(
             children: [
-              // ── A. WAJAH MASKOT AWAL ──
+              // Wajah maskot awal
               Positioned.fill(
                 child: IgnorePointer(
                   ignoring: faceOpacity < 0.01,
@@ -128,7 +127,7 @@ class _SplashViewState extends State<SplashView> {
                 ),
               ),
 
-              // ── B. JUDUL 'UlasBuku' & TAGLINE ──
+              // Judul dan tagline
               Positioned.fill(
                 child: SafeArea(
                   bottom: false,
@@ -194,7 +193,7 @@ class _SplashViewState extends State<SplashView> {
                 ),
               ),
 
-              // ── C. MASKOT BUKU FULL ──
+              // Maskot full
               Positioned.fill(
                 child: IgnorePointer(
                   ignoring: mascotOpacity < 0.01,
@@ -228,7 +227,7 @@ class _SplashViewState extends State<SplashView> {
                 ),
               ),
 
-              // ── D. TOMBOL AKSI ──
+              // Tombol daftar dan masuk
               Positioned.fill(
                 child: IgnorePointer(
                   ignoring: !isFinal,

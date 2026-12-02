@@ -7,9 +7,7 @@ import '../models/book_models.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 
-// ─────────────────────────────────────────────────────────────────────────────
-// ADD REVIEW VIEW (MVC + GetX)
-// ─────────────────────────────────────────────────────────────────────────────
+// Halaman untuk menulis ulasan dan memberikan rating bintang pada buku
 class AddReviewView extends GetView<AddReviewController> {
   const AddReviewView({super.key});
 
@@ -62,7 +60,7 @@ class AddReviewView extends GetView<AddReviewController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // ── Info Buku ──
+                // Info buku
                 if (fixedBookId != null && targetBook != null)
                   Container(
                     width: double.infinity,
@@ -138,7 +136,7 @@ class AddReviewView extends GetView<AddReviewController> {
 
                 const SizedBox(height: 24),
 
-                // ── Rating Bintang 1-5 ──
+                // Bagian untuk memilih rating bintang 1 sampai 5
                 const Text(
                   'Berikan Rating',
                   style: TextStyle(
@@ -186,7 +184,7 @@ class AddReviewView extends GetView<AddReviewController> {
 
                 const SizedBox(height: 24),
 
-                // ── Teks Ulasan ──
+                // Input teks ulasan
                 const Text(
                   'Tulis Ulasanmu *',
                   style: TextStyle(
@@ -214,7 +212,7 @@ class AddReviewView extends GetView<AddReviewController> {
 
                 const SizedBox(height: 16),
 
-                // ── Tombol Submit ──
+                // Tombol untuk mengirim ulasan buku
                 SizedBox(
                   width: double.infinity,
                   height: 54,

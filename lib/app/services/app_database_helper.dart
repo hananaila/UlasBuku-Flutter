@@ -8,7 +8,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import '../models/book_models.dart';
 
-// Data class buat nampung hasil parsing JSON dari file books.json di assets
+// Untuk menampung data awal kategori dan buku hasil baca dari assets/books.json
 class SeedDataWrapper {
   final List<Category> categories;
   final List<Book> books;
@@ -29,7 +29,7 @@ class SeedDataWrapper {
   }
 }
 
-// Class utama buat ngurus database SQLite di aplikasi (ulasbuku.db)
+// Untuk mengelola tabel dan operasi database SQLite (ulasbuku.db)
 class AppDatabaseHelper {
   static const String _databaseName = 'ulasbuku.db';
   static const int _databaseVersion = 1;
@@ -85,7 +85,7 @@ class AppDatabaseHelper {
 
   Database? _database;
 
-  // Fallback cache untuk Web jika dibuka di browser (Chrome/Edge)
+  // Penyimpanan sementara jika aplikasi dijalankan di browser (Web)
   final List<Category> _webCategories = <Category>[];
   final List<Book> _webBooks = <Book>[];
   final List<User> _webUsers = <User>[];
@@ -143,6 +143,7 @@ class AppDatabaseHelper {
     );
   }
 
+  // Membuat tabel-tabel database saat aplikasi pertama kali di-install
   Future<void> _onCreate(Database db, int version) async {
     await db.execute('''
       CREATE TABLE $tableCategories (
@@ -232,6 +233,7 @@ class AppDatabaseHelper {
     await _onCreate(db, newVersion);
   }
 
+  // Mengisi data awal kategori dan buku dari file JSON ke SQLite
   Future<void> _seedData(Database db) async {
     try {
       final rawJson = await rootBundle.loadString('assets/books.json');
@@ -324,6 +326,7 @@ class AppDatabaseHelper {
         .toList();
   }
 
+  // Mengambil semua data buku beserta ulasan dan balasannya dari database
   Future<List<Book>> getAllBooks() async {
     final db = await database;
     if (db == null) return List<Book>.from(_webBooks);

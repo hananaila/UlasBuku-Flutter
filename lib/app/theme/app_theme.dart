@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
 
+// Pengaturan tema utama aplikasi
 class AppTheme {
   AppTheme._();
 
@@ -67,7 +68,7 @@ class AppTheme {
     );
   }
 
-  /// Style konsisten untuk semua InputDecoration di UlasBuku (setara ulasBukuTextFieldColors)
+  // Style bawaan untuk kolom input supaya seragam di semua halaman
   static InputDecoration inputDecoration({
     String? hintText,
     String? labelText,

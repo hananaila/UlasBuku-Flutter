@@ -7,6 +7,7 @@ import 'book_list_view.dart';
 import 'profile_view.dart';
 import 'search_view.dart';
 
+// Halaman utama yang membungkus navigasi tab Beranda, Cari, dan Profil
 class MainView extends GetView<BookController> {
   const MainView({super.key});
 
@@ -18,11 +19,13 @@ class MainView extends GetView<BookController> {
 
       return Scaffold(
         backgroundColor: AppColors.pureWhite,
+        // Menampilkan halaman sesuai tab yang sedang dipilih
         body: switch (activeTab) {
           MainTab.katalog => const BookListView(),
           MainTab.search => const SearchView(),
           MainTab.profil => const ProfileView(),
         },
+        // Menu navigasi bawah
         bottomNavigationBar: Container(
           decoration: const BoxDecoration(
             color: AppColors.pureWhite,

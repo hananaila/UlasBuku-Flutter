@@ -6,7 +6,7 @@ import '../routes/app_routes.dart';
 import '../theme/app_colors.dart';
 import '../widgets/book_widgets.dart';
 
-/// Halaman buat nampilin semua buku yang sudah di-bookmark user (MVC + GetX).
+// Halaman untuk menampilkan daftar buku yang sudah disimpan pengguna
 class SavedBooksView extends GetView<BookController> {
   const SavedBooksView({super.key});
 

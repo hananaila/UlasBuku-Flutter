@@ -6,7 +6,7 @@ import '../models/book_models.dart';
 import '../theme/app_colors.dart';
 import '../widgets/book_widgets.dart';
 
-/// Halaman buat nampilin semua ulasan dari sebuah buku (MVC + GetX).
+// Halaman untuk menampilkan seluruh ulasan dari sebuah buku
 class AllReviewsView extends GetView<BookController> {
   const AllReviewsView({super.key});
 

@@ -15,7 +15,7 @@ void main() {
 
     expect(find.text('UlasBuku'), findsOneWidget);
 
-    // Tap to skip splash choreography to final stage
+    // Tap layar untuk melewati animasi splash
     await tester.tap(find.byType(GestureDetector).first);
     await tester.pumpAndSettle();
 

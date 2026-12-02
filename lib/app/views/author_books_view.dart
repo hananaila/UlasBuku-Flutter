@@ -6,7 +6,7 @@ import '../routes/app_routes.dart';
 import '../theme/app_colors.dart';
 import '../widgets/book_widgets.dart';
 
-/// Halaman yang nampilin semua buku dari penulis tertentu (MVC + GetX).
+// Halaman untuk menampilkan daftar buku dari penulis yang dipilih
 class AuthorBooksView extends GetView<BookController> {
   const AuthorBooksView({super.key});
 
