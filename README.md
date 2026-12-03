@@ -31,22 +31,53 @@ Aplikasi mobile berbasis **Flutter** untuk membaca informasi buku, menulis ulasa
 
 ## Tampilan Aplikasi (Screenshots)
 
-Simpan hasil screenshot ke dalam folder `screenshots/` dengan nama file berikut agar otomatis tampil di README:
-
 ### 1. Autentikasi & Beranda
-| Splash Screen | Login | Register | Beranda |
-|:---:|:---:|:---:|:---:|
-| ![Splash Screen](screenshots/01_splash.jpeg) | ![Login](screenshots/02_login.jpeg) | ![Register](screenshots/03_register.jpeg) | ![Beranda](screenshots/04_home.jpeg) |
+<table align="center">
+  <tr>
+    <th width="25%" align="center">Splash Screen</th>
+    <th width="25%" align="center">Login</th>
+    <th width="25%" align="center">Register</th>
+    <th width="25%" align="center">Beranda</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/01_splash.jpeg" width="180" alt="Splash Screen" /></td>
+    <td align="center"><img src="screenshots/02_login.jpeg" width="180" alt="Login" /></td>
+    <td align="center"><img src="screenshots/03_register.jpeg" width="180" alt="Register" /></td>
+    <td align="center"><img src="screenshots/04_home.jpeg" width="180" alt="Beranda" /></td>
+  </tr>
+</table>
 
 ### 2. Eksplorasi & Detail Buku
-| Pencarian | Detail Buku | Tambah Ulasan | Semua Ulasan & Balasan |
-|:---:|:---:|:---:|:---:|
-| ![Pencarian](screenshots/05_search.jpeg) | ![Detail Buku](screenshots/06_book_detail.jpeg) | ![Tambah Ulasan](screenshots/07_add_review.jpeg) | ![Semua Ulasan](screenshots/08_all_reviews.jpeg) |
+<table align="center">
+  <tr>
+    <th width="25%" align="center">Pencarian</th>
+    <th width="25%" align="center">Detail Buku</th>
+    <th width="25%" align="center">Tambah Ulasan</th>
+    <th width="25%" align="center">Semua Ulasan &amp; Balasan</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/05_search.jpeg" width="180" alt="Pencarian" /></td>
+    <td align="center"><img src="screenshots/06_book_detail.jpeg" width="180" alt="Detail Buku" /></td>
+    <td align="center"><img src="screenshots/07_add_review.jpeg" width="180" alt="Tambah Ulasan" /></td>
+    <td align="center"><img src="screenshots/08_all_reviews.jpeg" width="180" alt="Semua Ulasan" /></td>
+  </tr>
+</table>
 
 ### 3. Penulis, Simpanan & Profil
-| Buku per Penulis | Daftar Simpan | Profil | Riwayat Ulasan |
-|:---:|:---:|:---:|:---:|
-| ![Buku per Penulis](screenshots/09_author_books.jpeg) | ![Daftar Simpan](screenshots/10_saved_books.jpeg) | ![Profil](screenshots/11_profile.jpeg) | ![Riwayat Ulasan](screenshots/12_review_history.jpeg) |
+<table align="center">
+  <tr>
+    <th width="25%" align="center">Buku per Penulis</th>
+    <th width="25%" align="center">Daftar Simpan</th>
+    <th width="25%" align="center">Profil</th>
+    <th width="25%" align="center">Riwayat Ulasan</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/09_author_books.jpeg" width="180" alt="Buku per Penulis" /></td>
+    <td align="center"><img src="screenshots/10_saved_books.jpeg" width="180" alt="Daftar Simpan" /></td>
+    <td align="center"><img src="screenshots/11_profile.jpeg" width="180" alt="Profil" /></td>
+    <td align="center"><img src="screenshots/12_review_history.jpeg" width="180" alt="Riwayat Ulasan" /></td>
+  </tr>
+</table>
 
 ---
 
